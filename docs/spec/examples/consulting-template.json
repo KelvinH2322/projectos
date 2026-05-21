@@ -1,0 +1,191 @@
+{
+  "id": "consulting",
+  "name": "Consulting Engagement",
+  "version": "1.0.0",
+  "description": "Per-client consulting project with time tracking, deliverables, and invoicing",
+  "author": "ProjectOS",
+  "tags": ["consulting", "services", "client", "billable"],
+  "iconEmoji": "💼",
+  "colorHex": "#f59e0b",
+
+  "folderStructure": [
+    ".claude/",
+    "docs/sow/",
+    "docs/deliverables/",
+    "docs/meeting-notes/",
+    "docs/invoices/",
+    "docs/decisions/",
+    "docs/pmo/",
+    "docs/finance/",
+    "docs/sprints/",
+    "src/"
+  ],
+
+  "files": [
+    {
+      "path": "CLAUDE.md",
+      "template": "consulting/claude-md",
+      "variables": {
+        "CLIENT_NAME": "{{client}}",
+        "PROJECT_NAME": "{{name}}"
+      }
+    },
+    {
+      "path": "MASTER_PLAN.md",
+      "template": "consulting/master-plan"
+    },
+    {
+      "path": "docs/sow/statement-of-work.md",
+      "template": "consulting/sow"
+    },
+    {
+      "path": "docs/finance/billing-schedule.md",
+      "template": "consulting/billing"
+    },
+    {
+      "path": "docs/pmo/kpi-dashboard.md",
+      "template": "consulting/kpi-dashboard"
+    }
+  ],
+
+  "channels": [
+    {
+      "name": "general",
+      "type": "public",
+      "description": "Internal project tracking"
+    },
+    {
+      "name": "client-comms",
+      "type": "private",
+      "description": "Mirror of client-facing communication"
+    },
+    {
+      "name": "internal",
+      "type": "private",
+      "description": "Internal notes (not for client)"
+    },
+    {
+      "name": "deliverables",
+      "type": "public",
+      "description": "Track deliverable status"
+    },
+    {
+      "name": "decisions",
+      "type": "public"
+    }
+  ],
+
+  "agents": [
+    {
+      "id": "pmo-agent",
+      "skillFile": "agents/consulting/pmo-agent.md",
+      "model": "claude-sonnet-4-6-20260101",
+      "costBudgetMonthlyUsd": 50,
+      "autoSubscribeChannels": ["general"]
+    },
+    {
+      "id": "cpo-agent",
+      "skillFile": "agents/consulting/cpo-agent.md",
+      "model": "claude-sonnet-4-6-20260101",
+      "costBudgetMonthlyUsd": 40,
+      "autoSubscribeChannels": ["client-comms", "deliverables"]
+    },
+    {
+      "id": "cfo-agent",
+      "skillFile": "agents/consulting/cfo-agent.md",
+      "model": "claude-sonnet-4-6-20260101",
+      "costBudgetMonthlyUsd": 30,
+      "autoSubscribeChannels": []
+    }
+  ],
+
+  "skills": [
+    {
+      "id": "ecc",
+      "source": "builtin",
+      "location": "ecc"
+    }
+  ],
+
+  "kpis": [
+    {
+      "name": "billable_hours_weekly",
+      "label": "Billable Hours/Week",
+      "unit": "hours",
+      "target": ">25",
+      "alertThreshold": 20,
+      "chartType": "bar"
+    },
+    {
+      "name": "project_margin",
+      "label": "Project Margin",
+      "unit": "percent",
+      "target": ">40",
+      "alertThreshold": 30,
+      "chartType": "gauge"
+    },
+    {
+      "name": "client_satisfaction",
+      "label": "Client NPS",
+      "unit": "score",
+      "target": ">8",
+      "alertThreshold": 7,
+      "chartType": "gauge"
+    },
+    {
+      "name": "invoice_aging_days",
+      "label": "Invoice Aging",
+      "unit": "days",
+      "target": "<30",
+      "alertThreshold": 45,
+      "chartType": "bar"
+    },
+    {
+      "name": "scope_creep_hours",
+      "label": "Scope Creep (Hours)",
+      "unit": "hours",
+      "target": "<5%",
+      "chartType": "line"
+    },
+    {
+      "name": "deliverables_on_time",
+      "label": "Deliverables On-Time",
+      "unit": "percent",
+      "target": ">90",
+      "alertThreshold": 80,
+      "chartType": "gauge"
+    },
+    {
+      "name": "utilization_rate",
+      "label": "Utilization Rate",
+      "unit": "percent",
+      "target": ">70",
+      "chartType": "line"
+    }
+  ],
+
+  "sprint": {
+    "durationDays": 7,
+    "initialVelocity": 20,
+    "enableQualityGates": false
+  },
+
+  "riskCategories": [
+    "Scope",
+    "Schedule",
+    "Quality",
+    "Client Relationship",
+    "Financial",
+    "Resource"
+  ],
+
+  "initialAdrs": [],
+
+  "postCreateCommands": [
+    "git init",
+    "git add .",
+    "git commit -m 'chore: initial scaffold from consulting template'"
+  ],
+
+  "requiredEnv": ["ANTHROPIC_API_KEY"]
+}

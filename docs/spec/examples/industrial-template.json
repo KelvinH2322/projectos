@@ -1,0 +1,331 @@
+{
+  "id": "industrial-hardware",
+  "name": "Industrial Hardware",
+  "version": "1.0.0",
+  "description": "PLC, embedded systems, safety-critical devices with certification path (CE, UL, TCVN)",
+  "author": "ProjectOS",
+  "tags": ["hardware", "plc", "iot", "industrial", "safety-critical"],
+  "iconEmoji": "⚙️",
+  "colorHex": "#dc2626",
+
+  "folderStructure": [
+    ".claude/",
+    ".claude/skills/",
+    ".claude/agents/",
+    ".claude/hooks/",
+    ".claude/commands/",
+    "docs/standards/",
+    "docs/decisions/",
+    "docs/vn-market/",
+    "docs/certification/",
+    "docs/pmo/",
+    "docs/finance/",
+    "docs/sprints/",
+    "docs/standups/",
+    "docs/product/",
+    "docs/competitive/",
+    "runtime/",
+    "editor/",
+    "protocols/ethercat/",
+    "protocols/profinet/",
+    "protocols/ethernet-ip/",
+    "protocols/modbus/",
+    "protocols/opcua/",
+    "hal/process_image/",
+    "hal/drivers/",
+    "hal/boards/",
+    "tests/unit/",
+    "tests/integration/",
+    "tests/latency/",
+    "tests/compliance/",
+    "tests/protocol/",
+    "tests/emc-precheck/",
+    "tests/stress/",
+    "tests/fuzz/",
+    "hardware/",
+    "tools/"
+  ],
+
+  "files": [
+    {
+      "path": "CLAUDE.md",
+      "template": "industrial/claude-md",
+      "variables": {
+        "PROJECT_NAME": "{{name}}",
+        "TARGET_LATENCY_US": "500",
+        "CYCLE_TIME_MS": "5"
+      },
+      "onConflict": "skip"
+    },
+    {
+      "path": "MASTER_PLAN.md",
+      "template": "industrial/master-plan",
+      "variables": {
+        "PROJECT_NAME": "{{name}}",
+        "DURATION_MONTHS": "24",
+        "BUDGET_USD": "372500"
+      },
+      "onConflict": "skip"
+    },
+    {
+      "path": ".gitignore",
+      "template": "common/gitignore-industrial",
+      "onConflict": "skip"
+    },
+    {
+      "path": "docs/pmo/risk-register.md",
+      "template": "industrial/risk-register"
+    },
+    {
+      "path": "docs/pmo/gantt.md",
+      "template": "industrial/gantt"
+    },
+    {
+      "path": "docs/pmo/kpi-dashboard.md",
+      "template": "industrial/kpi-dashboard"
+    },
+    {
+      "path": "docs/pmo/critical-path.md",
+      "template": "industrial/critical-path"
+    },
+    {
+      "path": "docs/pmo/contingency-plans.md",
+      "template": "industrial/contingency-plans"
+    },
+    {
+      "path": "docs/pmo/comm-plan.md",
+      "template": "industrial/comm-plan"
+    },
+    {
+      "path": "docs/pmo/velocity.md",
+      "template": "common/velocity"
+    },
+    {
+      "path": "docs/finance/budget-categories.md",
+      "template": "industrial/budget-categories"
+    },
+    {
+      "path": "docs/finance/burn-rate.md",
+      "template": "common/burn-rate"
+    },
+    {
+      "path": "docs/finance/evm-tracking.md",
+      "template": "common/evm-tracking"
+    },
+    {
+      "path": "docs/certification/status.md",
+      "template": "industrial/cert-status"
+    }
+  ],
+
+  "channels": [
+    {
+      "name": "general",
+      "type": "public",
+      "description": "Project-wide announcements and miscellaneous"
+    },
+    {
+      "name": "tech-architecture",
+      "type": "public",
+      "description": "System design, RT discussions, hardware",
+      "pinnedDocs": ["docs/decisions/ADR-001-os-choice.md"]
+    },
+    {
+      "name": "market",
+      "type": "public",
+      "description": "Customer feedback, competitive analysis, positioning"
+    },
+    {
+      "name": "finance",
+      "type": "public",
+      "description": "Budget tracking, EVM, cash flow, ROI analysis"
+    },
+    {
+      "name": "certs",
+      "type": "public",
+      "description": "Certification process: CE, UL, TCVN, EMC"
+    },
+    {
+      "name": "decisions",
+      "type": "public",
+      "description": "ADR proposals and discussions"
+    },
+    {
+      "name": "field-pilot",
+      "type": "public",
+      "description": "Pilot factory deployments and feedback"
+    }
+  ],
+
+  "agents": [
+    {
+      "id": "cto-agent",
+      "skillFile": "agents/industrial/cto-agent.md",
+      "model": "claude-sonnet-4-6-20260101",
+      "costBudgetMonthlyUsd": 100,
+      "autoSubscribeChannels": ["tech-architecture", "decisions"]
+    },
+    {
+      "id": "cpo-agent",
+      "skillFile": "agents/industrial/cpo-agent.md",
+      "model": "claude-sonnet-4-6-20260101",
+      "costBudgetMonthlyUsd": 60,
+      "autoSubscribeChannels": ["market", "field-pilot"]
+    },
+    {
+      "id": "cqo-agent",
+      "skillFile": "agents/industrial/cqo-agent.md",
+      "model": "claude-opus-4-20260101",
+      "costBudgetMonthlyUsd": 80,
+      "autoSubscribeChannels": ["certs", "decisions"]
+    },
+    {
+      "id": "cfo-agent",
+      "skillFile": "agents/industrial/cfo-agent.md",
+      "model": "claude-sonnet-4-6-20260101",
+      "costBudgetMonthlyUsd": 40,
+      "autoSubscribeChannels": ["finance"]
+    },
+    {
+      "id": "pmo-agent",
+      "skillFile": "agents/industrial/pmo-agent.md",
+      "model": "claude-sonnet-4-6-20260101",
+      "costBudgetMonthlyUsd": 60,
+      "autoSubscribeChannels": ["general"]
+    }
+  ],
+
+  "skills": [
+    {
+      "id": "ecc",
+      "source": "builtin",
+      "location": "ecc"
+    }
+  ],
+
+  "kpis": [
+    {
+      "name": "spi",
+      "label": "Schedule Performance Index",
+      "unit": "ratio",
+      "target": ">0.9",
+      "alertThreshold": 0.85,
+      "chartType": "line"
+    },
+    {
+      "name": "cpi",
+      "label": "Cost Performance Index",
+      "unit": "ratio",
+      "target": ">0.95",
+      "alertThreshold": 0.90,
+      "chartType": "line"
+    },
+    {
+      "name": "latency_p99",
+      "label": "Latency p99",
+      "unit": "µs",
+      "target": "<500",
+      "alertThreshold": 400,
+      "chartType": "line"
+    },
+    {
+      "name": "latency_max",
+      "label": "Latency Max (24h)",
+      "unit": "µs",
+      "target": "<500",
+      "alertThreshold": 450,
+      "chartType": "line"
+    },
+    {
+      "name": "test_coverage",
+      "label": "Test Coverage",
+      "unit": "percent",
+      "target": ">80",
+      "chartType": "gauge"
+    },
+    {
+      "name": "open_p0_bugs",
+      "label": "Open P0 Bugs",
+      "unit": "count",
+      "target": "0",
+      "alertThreshold": 1,
+      "chartType": "bar"
+    },
+    {
+      "name": "runway_months",
+      "label": "Cash Runway",
+      "unit": "months",
+      "target": ">6",
+      "alertThreshold": 6,
+      "chartType": "gauge"
+    },
+    {
+      "name": "critical_risks_count",
+      "label": "Critical Risks Open",
+      "unit": "count",
+      "target": "0",
+      "alertThreshold": 1,
+      "chartType": "bar"
+    }
+  ],
+
+  "sprint": {
+    "durationDays": 14,
+    "initialVelocity": 22,
+    "enableQualityGates": true,
+    "qualityGates": [
+      "code-quality",
+      "rt-performance",
+      "protocol-conformance",
+      "integration-stability",
+      "documentation"
+    ]
+  },
+
+  "riskCategories": [
+    "Technical",
+    "Compliance",
+    "Market",
+    "Resource",
+    "Financial",
+    "Schedule",
+    "Security",
+    "Supply Chain"
+  ],
+
+  "initialAdrs": [
+    {
+      "number": 1,
+      "title": "Operating System Choice",
+      "template": "industrial/adr-os-choice"
+    },
+    {
+      "number": 2,
+      "title": "Process Image Architecture",
+      "template": "industrial/adr-process-image"
+    },
+    {
+      "number": 3,
+      "title": "Hardware Roadmap (CM5 to AM64x)",
+      "template": "industrial/adr-hw-roadmap"
+    },
+    {
+      "number": 4,
+      "title": "Protocol Library Choices",
+      "template": "industrial/adr-protocol-libraries"
+    },
+    {
+      "number": 5,
+      "title": "HMI Strategy",
+      "template": "industrial/adr-hmi-strategy"
+    }
+  ],
+
+  "postCreateCommands": [
+    "git init",
+    "git add .",
+    "git commit -m 'chore: initial scaffold from industrial-hardware template'"
+  ],
+
+  "requiredEnv": ["ANTHROPIC_API_KEY"]
+}

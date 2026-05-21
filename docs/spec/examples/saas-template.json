@@ -1,0 +1,260 @@
+{
+  "id": "saas-web-app",
+  "name": "SaaS Web App",
+  "version": "1.0.0",
+  "description": "Web-first SaaS product with subscription model, focus on PMF and growth",
+  "author": "ProjectOS",
+  "tags": ["saas", "web", "b2b", "subscription", "growth"],
+  "iconEmoji": "💻",
+  "colorHex": "#6366f1",
+
+  "folderStructure": [
+    ".claude/",
+    ".claude/skills/",
+    ".claude/agents/",
+    "docs/decisions/",
+    "docs/product/",
+    "docs/customers/",
+    "docs/competitive/",
+    "docs/pmo/",
+    "docs/finance/",
+    "docs/sprints/",
+    "docs/standups/",
+    "docs/growth/",
+    "src/",
+    "tests/",
+    "infrastructure/"
+  ],
+
+  "files": [
+    {
+      "path": "CLAUDE.md",
+      "template": "saas/claude-md",
+      "variables": {
+        "PROJECT_NAME": "{{name}}"
+      }
+    },
+    {
+      "path": "MASTER_PLAN.md",
+      "template": "saas/master-plan"
+    },
+    {
+      "path": "docs/product/icp.md",
+      "template": "saas/icp"
+    },
+    {
+      "path": "docs/product/pricing.md",
+      "template": "saas/pricing"
+    },
+    {
+      "path": "docs/growth/acquisition-channels.md",
+      "template": "saas/acquisition"
+    },
+    {
+      "path": "docs/pmo/kpi-dashboard.md",
+      "template": "saas/kpi-dashboard"
+    },
+    {
+      "path": "docs/pmo/risk-register.md",
+      "template": "saas/risk-register"
+    },
+    {
+      "path": "docs/finance/unit-economics.md",
+      "template": "saas/unit-economics"
+    },
+    {
+      "path": ".gitignore",
+      "template": "common/gitignore-node"
+    }
+  ],
+
+  "channels": [
+    {
+      "name": "general",
+      "description": "Project-wide announcements"
+    },
+    {
+      "name": "tech",
+      "description": "Architecture, scaling, infrastructure"
+    },
+    {
+      "name": "product",
+      "description": "Features, UX, roadmap"
+    },
+    {
+      "name": "growth",
+      "description": "Acquisition, retention, metrics"
+    },
+    {
+      "name": "customers",
+      "description": "Customer feedback, support, success stories"
+    },
+    {
+      "name": "decisions",
+      "description": "ADR proposals"
+    }
+  ],
+
+  "agents": [
+    {
+      "id": "cto-agent",
+      "skillFile": "agents/saas/cto-agent.md",
+      "model": "claude-sonnet-4-6-20260101",
+      "costBudgetMonthlyUsd": 80,
+      "autoSubscribeChannels": ["tech", "decisions"]
+    },
+    {
+      "id": "cpo-agent",
+      "skillFile": "agents/saas/cpo-agent.md",
+      "model": "claude-sonnet-4-6-20260101",
+      "costBudgetMonthlyUsd": 80,
+      "autoSubscribeChannels": ["product", "customers"]
+    },
+    {
+      "id": "growth-agent",
+      "skillFile": "agents/saas/growth-agent.md",
+      "model": "claude-sonnet-4-6-20260101",
+      "costBudgetMonthlyUsd": 60,
+      "autoSubscribeChannels": ["growth"]
+    },
+    {
+      "id": "cfo-agent",
+      "skillFile": "agents/saas/cfo-agent.md",
+      "model": "claude-sonnet-4-6-20260101",
+      "costBudgetMonthlyUsd": 40,
+      "autoSubscribeChannels": ["finance"]
+    },
+    {
+      "id": "pmo-agent",
+      "skillFile": "agents/saas/pmo-agent.md",
+      "model": "claude-sonnet-4-6-20260101",
+      "costBudgetMonthlyUsd": 40,
+      "autoSubscribeChannels": ["general"]
+    }
+  ],
+
+  "skills": [
+    {
+      "id": "ecc",
+      "source": "builtin",
+      "location": "ecc"
+    }
+  ],
+
+  "kpis": [
+    {
+      "name": "mrr",
+      "label": "Monthly Recurring Revenue",
+      "unit": "usd",
+      "chartType": "line"
+    },
+    {
+      "name": "new_signups",
+      "label": "New Sign-ups",
+      "unit": "count",
+      "chartType": "bar"
+    },
+    {
+      "name": "active_users_dau",
+      "label": "Daily Active Users",
+      "unit": "count",
+      "chartType": "line"
+    },
+    {
+      "name": "active_users_mau",
+      "label": "Monthly Active Users",
+      "unit": "count",
+      "chartType": "line"
+    },
+    {
+      "name": "dau_mau_ratio",
+      "label": "DAU/MAU (Engagement)",
+      "unit": "ratio",
+      "target": ">0.4",
+      "alertThreshold": 0.3,
+      "chartType": "gauge"
+    },
+    {
+      "name": "churn_rate_monthly",
+      "label": "Monthly Churn Rate",
+      "unit": "percent",
+      "target": "<5",
+      "alertThreshold": 7,
+      "chartType": "line"
+    },
+    {
+      "name": "cac",
+      "label": "Customer Acquisition Cost",
+      "unit": "usd",
+      "chartType": "line"
+    },
+    {
+      "name": "ltv",
+      "label": "Lifetime Value",
+      "unit": "usd",
+      "chartType": "line"
+    },
+    {
+      "name": "ltv_cac_ratio",
+      "label": "LTV/CAC Ratio",
+      "unit": "ratio",
+      "target": ">3",
+      "alertThreshold": 2,
+      "chartType": "gauge"
+    },
+    {
+      "name": "nps",
+      "label": "Net Promoter Score",
+      "unit": "score",
+      "target": ">40",
+      "chartType": "gauge"
+    },
+    {
+      "name": "trial_to_paid_conversion",
+      "label": "Trial → Paid Conversion",
+      "unit": "percent",
+      "target": ">15",
+      "chartType": "line"
+    },
+    {
+      "name": "open_p0_bugs",
+      "label": "Open P0 Bugs",
+      "unit": "count",
+      "target": "0",
+      "alertThreshold": 1,
+      "chartType": "bar"
+    },
+    {
+      "name": "uptime_percent",
+      "label": "Uptime",
+      "unit": "percent",
+      "target": ">99.9",
+      "alertThreshold": 99.5,
+      "chartType": "gauge"
+    }
+  ],
+
+  "sprint": {
+    "durationDays": 7,
+    "initialVelocity": 15,
+    "enableQualityGates": false
+  },
+
+  "riskCategories": [
+    "Technical",
+    "Market",
+    "Competition",
+    "Financial",
+    "Customer",
+    "Security",
+    "Regulatory"
+  ],
+
+  "postCreateCommands": [
+    "git init",
+    "git add .",
+    "git commit -m 'chore: initial scaffold from saas-web-app template'"
+  ],
+
+  "requiredEnv": ["ANTHROPIC_API_KEY"]
+}
