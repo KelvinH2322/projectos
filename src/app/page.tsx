@@ -1,7 +1,7 @@
 /**
  * Landing / Portfolio dashboard
- * Phase 0: smoke test (health endpoint) + welcome
- * Phase 1+: Will become Portfolio Dashboard (multi-project view)
+ * Vòng 1A: smoke test (health endpoint via RSC fetch) + welcome
+ * Vòng 1B+: Will become Portfolio Dashboard (multi-project view)
  */
 
 import Link from "next/link";
@@ -13,15 +13,32 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { api } from "@/lib/trpc/server";
+
+type HealthResponse = {
+  status: "healthy" | "degraded" | "unreachable";
+  version?: string;
+  timestamp?: string;
+  checks?: Record<string, { ok: boolean; latencyMs: number | null }>;
+  error?: string;
+};
+
+async function getHealth(): Promise<HealthResponse> {
+  try {
+    // Server-side fetch — call our own API route
+    // Use absolute URL via env (or relative if same-origin) for Next.js 16 RSC
+    const url = `${process.env.NEXTAUTH_URL ?? "http://localhost:3000"}/api/health`;
+    const res = await fetch(url, { cache: "no-store" });
+    if (!res.ok && res.status !== 503) {
+      return { status: "unreachable", error: `HTTP ${res.status}` };
+    }
+    return (await res.json()) as HealthResponse;
+  } catch (err) {
+    return { status: "unreachable", error: String(err) };
+  }
+}
 
 export default async function HomePage() {
-  // Smoke test: call tRPC from RSC
-  const caller = await api();
-  const health = await caller.health.status().catch((err) => ({
-    status: "unreachable" as const,
-    error: String(err),
-  }));
+  const health = await getHealth();
 
   return (
     <main className="min-h-screen bg-background p-6">
@@ -29,7 +46,7 @@ export default async function HomePage() {
         <header>
           <h1 className="text-4xl font-bold tracking-tight">ProjectOS</h1>
           <p className="mt-2 text-muted-foreground">
-            Multi-project AI-native command center — Phase 0 (Foundation)
+            Multi-project AI-native command center — Vòng 1A (Engine + MCP)
           </p>
         </header>
 
@@ -50,7 +67,7 @@ export default async function HomePage() {
                 {health.status}
               </span>
             </CardTitle>
-            <CardDescription>tRPC + Database smoke test</CardDescription>
+            <CardDescription>Database connectivity smoke test (RSC + REST)</CardDescription>
           </CardHeader>
           <CardContent>
             <pre className="overflow-x-auto rounded-md bg-muted p-4 text-xs">
@@ -61,10 +78,9 @@ export default async function HomePage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Welcome to Phase 1</CardTitle>
+            <CardTitle>Vòng 1A in progress</CardTitle>
             <CardDescription>
-              The foundation is in place. Next steps in{" "}
-              <code>docs/spec/14-ROADMAP.md</code>.
+              Foundation đang xây. Xem <code>docs/spec-v2/09-ROADMAP.md</code> để biết lộ trình.
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-wrap gap-3">
@@ -76,7 +92,7 @@ export default async function HomePage() {
         </Card>
 
         <div className="text-xs text-muted-foreground">
-          Phase 0 ✅ Repo + deps + Drizzle schema + tRPC + NextAuth scaffolded.
+          Vòng 1A: Schema v2 + MCP server + Governance engine (3 tuần)
         </div>
       </div>
     </main>
