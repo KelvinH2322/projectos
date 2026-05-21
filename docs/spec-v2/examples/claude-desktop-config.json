@@ -1,0 +1,97 @@
+{
+  "_comment": "Example Claude Desktop config for ProjectOS MCP integration",
+  "_instructions": [
+    "1. Get API key from ProjectOS Web UI: Settings → Agents → Add Agent → Save → Copy key",
+    "2. Locate Claude Desktop config:",
+    "   macOS:   ~/Library/Application Support/Claude/claude_desktop_config.json",
+    "   Windows: %APPDATA%\\Claude\\claude_desktop_config.json",
+    "   Linux:   ~/.config/Claude/claude_desktop_config.json",
+    "3. Merge mcpServers section below into your existing config",
+    "4. Restart Claude Desktop",
+    "5. In Claude Desktop, click connection icon → verify ProjectOS shows green",
+    "6. Try: 'Show me the current state of project ViPLC'"
+  ],
+
+  "mcpServers": {
+    "_comment_stdio": "Option A — Local ProjectOS running via stdio (simplest for dev)",
+    "projectos-viplc-stdio": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@projectos/mcp-client",
+        "stdio"
+      ],
+      "env": {
+        "PROJECTOS_API_KEY": "projectos_pat_REPLACE_WITH_YOUR_KEY",
+        "PROJECTOS_PROJECT_ID": "REPLACE_WITH_PROJECT_UUID",
+        "PROJECTOS_SERVER_PATH": "/Users/you/projectos"
+      }
+    },
+
+    "_comment_http": "Option B — Remote ProjectOS via Streamable HTTP",
+    "projectos-viplc-http": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@projectos/mcp-client",
+        "http",
+        "https://projectos.yourdomain.com/mcp"
+      ],
+      "env": {
+        "PROJECTOS_API_KEY": "projectos_pat_REPLACE_WITH_YOUR_KEY",
+        "PROJECTOS_PROJECT_ID": "REPLACE_WITH_PROJECT_UUID"
+      }
+    },
+
+    "_comment_oauth": "Option C (V2) — OAuth flow for production",
+    "projectos-viplc-oauth": {
+      "url": "https://projectos.yourdomain.com/mcp",
+      "auth": {
+        "type": "oauth2",
+        "issuer": "https://projectos.yourdomain.com",
+        "scopes": [
+          "project:REPLACE_WITH_PROJECT_UUID",
+          "role:pmo_advisor"
+        ]
+      }
+    },
+
+    "_comment_pruned": "Choose ONE of the three above. Delete the other two from your config."
+  },
+
+  "_advanced": {
+    "_logging": "Add for debugging:",
+    "logging": {
+      "level": "debug",
+      "destination": "stderr"
+    },
+
+    "_timeout": "If MCP server slow to start:",
+    "startupTimeout": 30000,
+
+    "_health_check": "Verify after restart:",
+    "_commands": [
+      "Run: npx @projectos/mcp-client test --key projectos_pat_xxx",
+      "Expected: '✓ Connected to ProjectOS server, role detected: pmo_advisor'"
+    ]
+  },
+
+  "_troubleshooting": {
+    "auth_failed": {
+      "symptom": "Claude Desktop shows red icon, log says 401",
+      "fix": "Verify API key is correct. Rotate via ProjectOS UI if compromised."
+    },
+    "no_tools_appear": {
+      "symptom": "MCP server connects but Claude doesn't see tools",
+      "fix": "Role permissions may be empty. Check participant's roles in Settings → Agents."
+    },
+    "tool_call_permission_denied": {
+      "symptom": "Tool call returns error code -32001",
+      "fix": "Your role doesn't have permission for that tool. Check 03-ROLES-AND-PERMISSIONS.md."
+    },
+    "rate_limited": {
+      "symptom": "Error code -32005, Retry-After header",
+      "fix": "Reduce tool call frequency. Default: 200 calls/min/agent."
+    }
+  }
+}

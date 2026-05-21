@@ -1,0 +1,267 @@
+# Industrial Hardware Project Manifest
+# Example for: ViPLC (Industrial PLC made in Vietnam)
+# Save this as `manifest.yaml` in project root.
+
+version: 1
+
+project:
+  name: "ViPLC"
+  description: "Industrial PLC made in Vietnam, compliant with IEC 61131-2/3"
+  start_date: 2026-05-20
+  end_date: 2028-05-20
+  status: active
+  icon: "⚙️"
+  color: "#dc2626"
+  timezone: "Asia/Ho_Chi_Minh"
+
+# ────────────────────────────────────────────────────────────────────
+# PARTICIPANTS
+# ────────────────────────────────────────────────────────────────────
+participants:
+  humans:
+    - email: khoah@example.com
+      display_name: "Khoa Hà"
+      roles: [admin, member]
+
+  agents:
+    - slug: pmo_advisor_claude_desktop
+      display_name: "PMO Advisor (Claude Desktop)"
+      vendor: anthropic
+      roles: [pmo_advisor]
+
+    - slug: qa_reviewer_cursor
+      display_name: "QA Reviewer (Cursor)"
+      vendor: cursor
+      roles: [qa_reviewer]
+
+    - slug: architect_claude_code
+      display_name: "Architect (Claude Code)"
+      vendor: anthropic
+      roles: [architect, code_reviewer]
+
+    - slug: hw_safety_reviewer
+      display_name: "HW Safety Reviewer (Claude Desktop)"
+      vendor: anthropic
+      roles: [hardware_safety_reviewer]   # custom role, defined below
+
+# ────────────────────────────────────────────────────────────────────
+# PHASES (PMP phase model)
+# ────────────────────────────────────────────────────────────────────
+phases:
+  - id: r1_foundation
+    order: 1
+    name: "R1: Foundation"
+    description: "PREEMPT_RT + process image + blink LED demo"
+    status: completed
+    started_at: 2026-05-20
+    completed_at: 2026-08-20
+    deliverable_criteria:
+      required_task_tags: [setup, rt-kernel, process-image]
+      coverage_min: 70
+    lead_measures:
+      - { name: cyclictest_max_latency_us, target: "<=500" }
+
+  - id: r2_protocols
+    order: 2
+    name: "R2: Protocols Core"
+    description: "Modbus + OPC-UA + MQTT + S7Comm + MELSEC"
+    status: active
+    started_at: 2026-08-21
+    deliverable_criteria:
+      required_task_tags: [protocol-core]
+      required_decisions: [ADR-010, ADR-011, ADR-012]
+      coverage_min: 80
+    lead_measures:
+      - name: protocol_conformance_pass_rate
+        target: ">=90"
+        trend: "stable_or_increasing"
+      - name: open_p0_bugs
+        target: "<=0"
+      - name: latency_p99
+        target: "<=500"
+        unit: "µs"
+
+  - id: r3_ind_ethernet
+    order: 3
+    name: "R3: Industrial Ethernet"
+    description: "EtherCAT Master + PROFINET Device + EtherNet/IP"
+    status: planned
+    deliverable_criteria:
+      required_task_tags: [ethercat, profinet, eip]
+      required_decisions: [ADR-014, ADR-015]
+
+  - id: r4_hw_pilots
+    order: 4
+    name: "R4: Hardware + Pilots"
+    description: "Custom PCB + 5 pilot factories"
+    status: planned
+
+  - id: r5_certs
+    order: 5
+    name: "R5: Certifications + Launch"
+    description: "CE Mark + UL 508A + TCVN + production batch"
+    status: planned
+    deliverable_criteria:
+      required_decisions: [ADR-040]   # CE submission
+
+# ────────────────────────────────────────────────────────────────────
+# CHANNELS
+# ────────────────────────────────────────────────────────────────────
+channels:
+  - name: general
+    type: discussion
+    description: "Project-wide announcements"
+
+  - name: pmo
+    type: role
+    associated_role: pmo_advisor
+    description: "PMO Advisor feed — violations + advice"
+
+  - name: tech-architecture
+    type: discussion
+    description: "System design, RT, hardware"
+
+  - name: protocols
+    type: discussion
+
+  - name: certs
+    type: discussion
+    description: "Certification process tracking"
+
+  - name: market
+    type: discussion
+
+  - name: decisions
+    type: discussion
+
+  - name: qa
+    type: role
+    associated_role: qa_reviewer
+
+  - name: safety
+    type: role
+    associated_role: hardware_safety_reviewer
+
+# ────────────────────────────────────────────────────────────────────
+# CUSTOM ROLES (industrial-specific)
+# ────────────────────────────────────────────────────────────────────
+custom_roles:
+  - slug: hardware_safety_reviewer
+    name: "Hardware Safety Reviewer"
+    description: "Reviews hardware safety per IEC 61508 functional safety"
+    extends: qa_reviewer
+    additional_permissions:
+      - "documents:certifications/*:read"
+      - "documents:certifications/*:propose"
+    prompt_template: |
+      You are a Hardware Safety Reviewer for project {{project.name}}.
+
+      Mission: Ensure all hardware-related decisions comply with:
+      - IEC 61508 (functional safety, SIL classification)
+      - IEC 61131-2 (PLC equipment requirements)
+      - EN 61010-2-201 (safety of control equipment)
+      - IEC 60068 (environmental testing)
+
+      When reviewing:
+      1. Check SIL classification of affected components.
+      2. Verify fail-safe behavior is documented.
+      3. Block any decision touching safety-critical code without SIL2+ analysis.
+      4. Output: structured findings with PMBoK + IEC references.
+
+      You cannot approve decisions yourself. You vote and reason; humans approve.
+
+      When posting advice, structure:
+      - violation_id
+      - sil_assessment: { component, target_sil, current_evidence }
+      - blocking: true | false
+      - required_actions: [...]
+      - references: ["IEC 61508 §3.X", "IEC 61131-2 §6.Y", ...]
+
+    constraints:
+      - "Cannot vote on decisions outside safety/compliance domain"
+      - "Block (not just warn) when SIL gap detected"
+
+# ────────────────────────────────────────────────────────────────────
+# GOVERNANCE
+# ────────────────────────────────────────────────────────────────────
+governance:
+  enabled: true
+  evaluator:
+    interval_minutes: 5
+    suppress_in_first_days: 7
+
+  wip_limits:
+    default: 3
+    by_role:
+      admin: 5
+      pmo_advisor: 1
+    by_participant:
+      "khoah@example.com": 5
+
+  decision_latency:
+    threshold_days: 7
+    severity_after_days:
+      - { days: 7, severity: warning }
+      - { days: 14, severity: critical }
+    escalate_to: [admin]
+
+  output_activity:
+    window: "7d"
+    min_deliverables: 1
+
+  lead_measure:
+    require_data_after_phase_days: 7
+
+# ────────────────────────────────────────────────────────────────────
+# KPIs (specific to industrial PLC)
+# ────────────────────────────────────────────────────────────────────
+kpis:
+  - { name: spi, label: "Schedule Performance Index", unit: ratio, target: ">=0.9", chart_type: line }
+  - { name: cpi, label: "Cost Performance Index", unit: ratio, target: ">=0.95", chart_type: line }
+  - { name: latency_p99, label: "Latency p99", unit: "µs", target: "<=500", chart_type: line }
+  - { name: latency_max, label: "Latency Max (24h)", unit: "µs", target: "<=500", chart_type: line }
+  - { name: test_coverage, label: "Test Coverage", unit: percent, target: ">=80", chart_type: gauge }
+  - { name: open_p0_bugs, label: "Open P0 Bugs", unit: count, target: "=0", chart_type: bar }
+  - { name: protocol_conformance_pass_rate, label: "Protocol Conformance", unit: percent, target: ">=90", chart_type: gauge }
+  - { name: runway_months, label: "Cash Runway", unit: months, target: ">=6", chart_type: gauge }
+
+# ────────────────────────────────────────────────────────────────────
+# INTEGRATIONS
+# ────────────────────────────────────────────────────────────────────
+integrations:
+  git:
+    auto_commit: true
+    commit_template: "{action}({path}): {summary}"
+  notifications:
+    email:
+      enabled: false
+    pushover:
+      enabled: false
+
+# ────────────────────────────────────────────────────────────────────
+# MCP CONFIG
+# ────────────────────────────────────────────────────────────────────
+mcp:
+  transports: [stdio, http]
+  http:
+    base_url: "https://projectos.local/mcp"
+    require_oauth: false   # V1: API key
+  expose:
+    resources: true
+    tools: true
+    prompts: true
+
+# ────────────────────────────────────────────────────────────────────
+# DOMAIN METADATA
+# ────────────────────────────────────────────────────────────────────
+metadata:
+  domain: "industrial_hardware"
+  market: "Vietnam"
+  target_replacements: ["Siemens S7-1200", "Mitsubishi FX3U/FX5U", "Omron CP1"]
+  certifications_target:
+    - { name: "EMC Pre-Test", lab: "VNNIC", target_date: 2027-09-01 }
+    - { name: "CE Mark", lab: "TBD", target_date: 2028-01-01 }
+    - { name: "TCVN", lab: "QUATEST 3", target_date: 2028-03-01 }
+    - { name: "UL 508A", lab: "UL", target_date: 2028-05-01 }
+  budget_total_usd: 372500
+  funding_stage: "bootstrap"
