@@ -6,12 +6,18 @@ current_sprint:
   end_date: "2026-05-29"
   total_stories: 9
   total_story_points: 26
-  status: "in_progress"
+  status: "completed"
+  completed_at: "2026-05-22"
+  velocity_actual: 9
+  total_tests_at_close: 81
   stories:
     - id: "STORY-V1A-T2-001"
       title: "Rule Interface & shared types"
       points: 2
-      status: "in_progress"
+      status: "completed"
+  completed_at: "2026-05-22"
+  velocity_actual: 9
+  total_tests_at_close: 81
     - id: "STORY-V1A-T2-002"
       title: "Rule 1 — Phase Gate (PMP)"
       points: 4
