@@ -1,0 +1,54 @@
+project_name: "ProjectOS"
+current_sprint:
+  id: "vong-1A-tuần-2"
+  goal: "Governance Engine operational — 5 rules + runner + notifications"
+  start_date: "2026-05-22"
+  end_date: "2026-05-29"
+  total_stories: 9
+  total_story_points: 26
+  status: "in_progress"
+  stories:
+    - id: "STORY-V1A-T2-001"
+      title: "Rule Interface & shared types"
+      points: 2
+      status: "in_progress"
+    - id: "STORY-V1A-T2-002"
+      title: "Rule 1 — Phase Gate (PMP)"
+      points: 4
+      status: "pending"
+    - id: "STORY-V1A-T2-003"
+      title: "Rule 2 — WIP Limit (Lean)"
+      points: 3
+      status: "pending"
+    - id: "STORY-V1A-T2-004"
+      title: "Rule 3 — Decision Latency (Drucker)"
+      points: 3
+      status: "pending"
+    - id: "STORY-V1A-T2-005"
+      title: "Rule 4 — Output vs Activity (Drucker)"
+      points: 3
+      status: "pending"
+    - id: "STORY-V1A-T2-006"
+      title: "Rule 5 — Lead Measure Health (4DX)"
+      points: 4
+      status: "pending"
+    - id: "STORY-V1A-T2-007"
+      title: "Engine runner + reconciler"
+      points: 3
+      status: "pending"
+    - id: "STORY-V1A-T2-008"
+      title: "Notification publisher with idempotency"
+      points: 3
+      status: "pending"
+    - id: "STORY-V1A-T2-009"
+      title: "Verify + commit"
+      points: 1
+      status: "pending"
+
+completed_sprints:
+  - sprint_id: "vong-1A-tuần-1"
+    goal: "Foundation: schema v2 + manifest parser + RLS + file watcher"
+    completed_at: "2026-05-22"
+    stories_completed: 8
+    velocity_actual: 8
+    commit: "9a0a990"

@@ -1,0 +1,113 @@
+# BMAD Workflow Status — ProjectOS
+# Tracks phase progress per BMAD Method v6.
+# NOTE: Phases 1-3 marked complete because we already have docs/spec-v2/ canonical docs.
+
+project_name: "ProjectOS"
+project_type: "web-app"
+project_level: 4
+initialized_at: "2026-05-22"
+last_updated: "2026-05-22"
+
+# ───────── Phase 1 — Analysis (Business Analyst) ─────────
+phase_1_analysis:
+  status: "completed_via_spec_v2"
+  document: "docs/spec-v2/01-VISION-AND-ARCHITECTURE.md"
+  notes: "Vision + 5-layer architecture + personas defined. No separate product-brief needed."
+
+# ───────── Phase 2 — Planning (Product Manager) ─────────
+phase_2_planning:
+  status: "completed_via_spec_v2"
+  prd_status: "completed_equivalent"
+  prd_document: "docs/spec-v2/09-ROADMAP.md"
+  tech_spec_status: "not_needed"  # we use full PRD + architecture instead
+  notes: |
+    docs/spec-v2/09-ROADMAP.md acts as PRD with 4 epics:
+      - Vòng 1A: Engine + MCP foundation
+      - Vòng 1B: Web UI + Dogfood
+      - Vòng 2: Multi-project + Custom roles
+      - Vòng 3: Open Ecosystem (OAuth, n8n, marketplace)
+      - Vòng 4: Polish & Launch
+
+# ───────── Phase 3 — Design (System Architect) ─────────
+phase_3_design:
+  status: "completed_via_spec_v2"
+  architecture_status: "completed_via_spec_v2"
+  architecture_document: "docs/spec-v2/02-MCP-SERVER-CONTRACT.md"
+  related_documents:
+    - "docs/spec-v2/04-GOVERNANCE-ENGINE.md"
+    - "docs/spec-v2/05-DATABASE-SCHEMA.md"
+    - "docs/spec-v2/06-MANIFEST-AND-FILES.md"
+    - "docs/spec-v2/07-UI-DESIGN.md"
+  audit_status: "passed_with_warnings_fixed"  # v2.0 → v2.1 audit fixes applied
+  notes: "Architecture audited via ECC architect-agent pattern. 5 issues fixed in v2.1."
+
+# ───────── Phase 4 — Implementation (Scrum Master + Developer) ─────────
+phase_4_implementation:
+  status: "in_progress"
+  current_sprint: "vong-1A-tuần-2"
+  completed_sprints:
+    - sprint_id: "vong-1A-tuần-1"
+      title: "Foundation: schema v2 + manifest parser + RLS + file watcher"
+      stories_completed: 8
+      stories_total: 8
+      completed_at: "2026-05-22"
+      commit: "9a0a990"
+      notes: |
+        All tasks complete:
+          - tRPC removed, RSC + REST migration
+          - Schema v2: 17 application tables + RLS policies
+          - Manifest Zod schema + permission allow-list validator (14/14 tests)
+          - File watcher worker with atomic writes + parser mutex
+          - Type check clean, production build succeeds
+
+  upcoming_sprints:
+    - sprint_id: "vong-1A-tuần-2"
+      title: "Governance Engine: 5 rules + runner + notifications"
+      planned_stories: 9
+      target_completion: "2026-05-29"
+      status: "planning"
+    - sprint_id: "vong-1A-tuần-3"
+      title: "MCP Server + Auth"
+      planned_stories: 8
+      target_completion: "2026-06-05"
+    - sprint_id: "vong-1B-tuần-4"
+      title: "Conversation Hub"
+      planned_stories: 7
+      target_completion: "2026-06-12"
+    - sprint_id: "vong-1B-tuần-5"
+      title: "Project View tabs"
+      planned_stories: 8
+      target_completion: "2026-06-19"
+    - sprint_id: "vong-1B-tuần-6"
+      title: "Settings + Dogfood ViPLC"
+      planned_stories: 6
+      target_completion: "2026-06-26"
+
+# ───────── Next recommended action ─────────
+next_recommended_action: "/sprint-planning"
+next_sprint_id: "vong-1A-tuần-2"
+next_sprint_source: "docs/spec-v2/09-ROADMAP.md (lines 95-145, Tuần 2)"
+
+# ───────── Velocity tracking ─────────
+velocity:
+  sprint_1: 8         # stories completed
+  rolling_avg_3: 8    # too early — single data point
+  target_per_sprint: 7
+
+# ───────── Quality gates ─────────
+quality_gates:
+  type_check: "clean"
+  unit_tests: "14/14 pass"
+  integration_tests: "not_yet_run"  # need Postgres up
+  production_build: "succeeds"
+
+# ───────── Risks (carried from spec-v2 audit) ─────────
+active_risks:
+  - id: "R-MCP-NOTIF"
+    severity: "medium"
+    description: "MCP notification needs Redis in production (in-memory only in V1A)"
+    mitigation: "spec-v2 §02.7 documented; Redis added in Vòng 1B"
+  - id: "R-AGENT-COORD"
+    severity: "medium"
+    description: "Primary agent per role resolver not yet implemented"
+    mitigation: "spec-v2 §06 role_primary_for field defined; build in Tuần 2 or 3"

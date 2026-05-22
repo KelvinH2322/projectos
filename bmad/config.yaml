@@ -1,0 +1,54 @@
+# BMAD Method v6 — ProjectOS Project Configuration
+# Created: Day 1 of Vòng 1A (mid-build)
+#
+# Project context: MCP-native Project Management OS for humans + AI agents.
+# This config augments existing spec-v2 documentation, does NOT replace it.
+
+project_name: "ProjectOS"
+project_type: "web-app"  # Next.js 16 + Postgres + MCP server
+project_level: 4         # Enterprise — 40+ stories across 20 weeks
+
+# Output folder (relative to project root)
+output_folder: "docs"
+
+# Module-specific settings
+bmm:
+  workflow_status_file: "docs/bmm-workflow-status.yaml"
+  sprint_status_file: "docs/sprint-status.yaml"
+
+# Path configuration
+paths:
+  docs: "docs"
+  stories: "docs/stories"
+  tests: "tests"
+  spec_v2: "docs/spec-v2"  # custom: existing canonical spec
+
+# ────────────────────────────────────────────────────────────────────
+# BMAD ↔ ProjectOS spec mapping
+# ────────────────────────────────────────────────────────────────────
+# Our spec-v2 docs already cover Phases 1-3 (Analysis, Planning, Design).
+# BMAD is used for Phase 4 (Implementation): sprint planning + dev stories.
+spec_mapping:
+  product_brief: "docs/spec-v2/01-VISION-AND-ARCHITECTURE.md"
+  prd_equivalent: "docs/spec-v2/09-ROADMAP.md"
+  architecture: "docs/spec-v2/02-MCP-SERVER-CONTRACT.md"
+  database_design: "docs/spec-v2/05-DATABASE-SCHEMA.md"
+  ui_design: "docs/spec-v2/07-UI-DESIGN.md"
+  governance_engine: "docs/spec-v2/04-GOVERNANCE-ENGINE.md"
+
+# Current state (mid-build)
+current_phase: "implementation"  # phase 4
+current_sprint: "vong-1A-tuần-2"
+completed_sprints:
+  - "vong-1A-tuần-1"  # schema + manifest parser + RLS + file watcher
+
+# Roadmap reference
+total_sprints_planned: 20  # Vòng 1A-B + 2 + 3 + 4
+estimated_total_stories: 60
+
+# Helper: which agents to use for ProjectOS
+preferred_agents:
+  sprint_planning: "bmad-bmm-scrum-master"
+  dev_story: "bmad-bmm-developer"
+  arch_review: "bmad-bmm-architect"
+  ui_design: "bmad-bmm-ux-designer"
