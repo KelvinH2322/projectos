@@ -4,7 +4,8 @@ import { cn } from '@/lib/utils';
 const ITEMS = [
   { key: 'members', label: 'Members', icon: '👤' },
   { key: 'agents', label: 'Agents', icon: '🤖' },
-  { key: 'rules', label: 'Rules', icon: '⚖️' },
+  { key: 'roles', label: 'Roles', icon: '🎭' },
+  { key: 'rules', label: 'Governance', icon: '⚖️' },
   { key: 'manifest', label: 'Manifest', icon: '📜' },
   { key: 'audit', label: 'Audit Log', icon: '🔍' },
 ] as const;

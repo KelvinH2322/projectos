@@ -8,6 +8,7 @@ import type {
   MemberRow,
   AgentRow,
   RuleConfig,
+  CustomRoleRow,
   AuditEntryView,
 } from './types';
 
@@ -38,6 +39,10 @@ export interface SettingsStore {
   ): Promise<{ agent: AgentRow; rawApiKey: string }>;
   revokeAgent(projectId: string, agentId: string): Promise<void>;
 
+  listCustomRoles(projectId: string): Promise<CustomRoleRow[]>;
+  saveCustomRole(projectId: string, role: CustomRoleRow): Promise<CustomRoleRow>;
+  deleteCustomRole(projectId: string, slug: string): Promise<void>;
+
   listRuleConfigs(projectId: string): Promise<RuleConfig[]>;
   updateRuleConfig(
     projectId: string,
@@ -59,6 +64,7 @@ interface PerProjectState {
   manifestText: string;
   members: MemberRow[];
   agents: AgentRow[];
+  customRoles: CustomRoleRow[];
   ruleConfigs: RuleConfig[];
   audit: AuditEntryView[];
 }
@@ -73,6 +79,7 @@ export class InMemorySettingsStore implements SettingsStore {
         manifestText: '',
         members: [],
         agents: [],
+        customRoles: [],
         ruleConfigs: DEFAULT_RULE_CONFIGS(),
         audit: [],
       };
@@ -159,6 +166,29 @@ export class InMemorySettingsStore implements SettingsStore {
   async revokeAgent(projectId: string, agentId: string): Promise<void> {
     const s = this.ensure(projectId);
     s.agents = s.agents.filter((a) => a.id !== agentId);
+  }
+
+  async listCustomRoles(projectId: string): Promise<CustomRoleRow[]> {
+    return [...this.ensure(projectId).customRoles];
+  }
+
+  async saveCustomRole(
+    projectId: string,
+    role: CustomRoleRow
+  ): Promise<CustomRoleRow> {
+    const s = this.ensure(projectId);
+    const idx = s.customRoles.findIndex((r) => r.slug === role.slug);
+    if (idx >= 0) {
+      s.customRoles[idx] = { ...role };
+    } else {
+      s.customRoles.push({ ...role });
+    }
+    return role;
+  }
+
+  async deleteCustomRole(projectId: string, slug: string): Promise<void> {
+    const s = this.ensure(projectId);
+    s.customRoles = s.customRoles.filter((r) => r.slug !== slug);
   }
 
   async listRuleConfigs(projectId: string): Promise<RuleConfig[]> {

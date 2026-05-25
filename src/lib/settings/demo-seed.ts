@@ -4,7 +4,7 @@
 
 import { InMemorySettingsStore } from './store';
 import { keyPrefix } from '@/lib/auth/apikey';
-import type { MemberRow, AgentRow, AuditEntryView } from './types';
+import type { MemberRow, AgentRow, CustomRoleRow, AuditEntryView } from './types';
 
 declare global {
   // eslint-disable-next-line no-var
@@ -127,10 +127,37 @@ function makeStore(): InMemorySettingsStore {
     },
   ];
 
+  const customRoles: CustomRoleRow[] = [
+    {
+      slug: 'cert_auditor',
+      name: 'Certification Auditor',
+      description: 'Manages EMC/safety certifications for ViPLC hardware',
+      extendsRole: 'qa_reviewer',
+      permissions: [
+        'documents:read:docs/certifications/emc-report.md',
+        'kpis:write',
+      ],
+      tools: ['record_measurement'],
+      promptTemplate:
+        'You are a certification auditor. Focus on EMC compliance, safety standards (IEC 61131-2), and test reports.',
+      constraints: ['Only access docs/certifications/**'],
+    },
+    {
+      slug: 'hardware_lead',
+      name: 'Hardware Lead',
+      description: 'PCB design and component selection for ViPLC',
+      extendsRole: 'architect',
+      permissions: ['tasks:create', 'kpis:write'],
+      tools: ['create_task', 'record_measurement'],
+      constraints: [],
+    },
+  ];
+
   store.__seed(PROJ_ID, {
     manifestText: SAMPLE_MANIFEST,
     members,
     agents,
+    customRoles,
     audit,
   });
 
@@ -180,6 +207,30 @@ phases:
     deliverable_criteria:
       required_task_tags: [protocol-core]
       coverage_min: 80
+
+custom_roles:
+  - slug: cert_auditor
+    name: "Certification Auditor"
+    description: "Manages EMC/safety certifications for ViPLC hardware"
+    extends: qa_reviewer
+    additional_permissions:
+      - "documents:read:docs/certifications/emc-report.md"
+      - kpis:write
+    additional_tools:
+      - record_measurement
+    prompt_template: "You are a certification auditor. Focus on EMC compliance, safety standards (IEC 61131-2), and test reports."
+    constraints:
+      - "Only access docs/certifications/**"
+  - slug: hardware_lead
+    name: "Hardware Lead"
+    description: "PCB design and component selection for ViPLC"
+    extends: architect
+    additional_permissions:
+      - tasks:create
+      - kpis:write
+    additional_tools:
+      - create_task
+      - record_measurement
 
 governance:
   wip_limits:

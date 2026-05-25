@@ -30,6 +30,17 @@ export interface RuleConfig {
   config: Record<string, unknown>;
 }
 
+export interface CustomRoleRow {
+  slug: string;
+  name: string;
+  description?: string;
+  extendsRole?: string;
+  permissions: string[];
+  tools: string[];
+  promptTemplate?: string;
+  constraints: string[];
+}
+
 export interface AuditEntryView {
   id: string;
   timestamp: Date;
