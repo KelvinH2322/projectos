@@ -14,11 +14,25 @@ Claude Code.
 
 ## Status
 
-- **Phase:** 0 (Foundation) → 1 (MVP)
+- **Phase:** Vòng 1 (Foundation MVP) — **COMPLETE** ✅
 - **Started:** Day 1
 - **Repo:** `C:\Users\khoah\projectos`
-- **Source spec:** `./docs/spec/` (16 markdown docs)
-- **Next.js version:** 16 (newer than spec's 15 — check AGENTS.md notice)
+- **Source spec:** `./docs/spec-v2/` (canonical) — `./docs/spec/` (legacy)
+- **Branch:** `vong-1A`
+- **Tests:** 218 pass | TypeScript clean | Production build ✓
+
+### Vòng 1 sprint log
+
+| Sprint | Theme | Status |
+|---|---|---|
+| Tuần 1 | Schema v2 + manifest parser + RLS + file watcher | ✓ |
+| Tuần 2 | Governance Engine: 5 rules + runner + notifications | ✓ |
+| Tuần 3 | MCP server: auth, roles, tools, dispatcher | ✓ |
+| Tuần 4 | Conversation Hub: channels, mentions, slash commands | ✓ |
+| Tuần 5 | Project View: 6 tabs (Dashboard, Tasks, Decisions, Knowledge, Timeline, KPIs) | ✓ |
+| Tuần 6 | Settings: Members, Agents, Rules, Manifest, Audit + ViPLC migration script | ✓ |
+
+### Next: Vòng 2 — Multi-project + Postgres binding
 
 ## Non-Negotiables
 
@@ -107,4 +121,4 @@ npm run build                 # Production build
 
 ---
 
-**Last updated:** Phase 0 complete (Day 1)
+**Last updated:** End of Vòng 1 (6 sprints, ~6 weeks of model-time)
