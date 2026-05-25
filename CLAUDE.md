@@ -14,13 +14,13 @@ Claude Code.
 
 ## Status
 
-- **Phase:** Vòng 2 (Multi-project + Postgres) — **COMPLETE** ✅
+- **Phase:** Vòng 3 (Open Ecosystem) — Tuần 13 complete
 - **Started:** Day 1
 - **Repo:** `C:\Users\khoah\projectos`
 - **Source spec:** `./docs/spec-v2/` (canonical) — `./docs/spec/` (legacy)
 - **Branch:** `vong-1A`
-- **Tests:** 253 pass (20 files) | TypeScript clean | Production build ✓
-- **Routes:** 26 (ƒ dynamic + ○ static)
+- **Tests:** 367 pass (28 files) | TypeScript clean | Production build ✓
+- **Routes:** 37 (ƒ dynamic + ○ static)
 
 ### Vòng 1 sprint log
 
@@ -42,7 +42,15 @@ Claude Code.
 | Tuần 9 | Multi-user + Postgres wire-up (lazy DB, session, seed) | ✓ |
 | Tuần 10 | Polish + error boundaries + loading states + onboarding | ✓ |
 
-### Next: Vòng 3 — Open Ecosystem (OAuth, marketplace, n8n)
+### Vòng 3 sprint log
+
+| Sprint | Theme | Status |
+|---|---|---|
+| Tuần 11 | OAuth 2.1 + DCR + PKCE + token endpoints | ✓ |
+| Tuần 12 | MCP HTTP transport + vendor recipes | ✓ |
+| Tuần 13 | Webhooks + REST API + HMAC delivery | ✓ |
+
+### Next: Tuần 14 — Marketplace (basic)
 
 ## Non-Negotiables
 
@@ -78,6 +86,17 @@ Deploy:    Docker Compose → Tauri wrap in Phase 4
 - **Access guards**: `requireWorkspaceAccess()`, `requireProjectAccess()`
 - **Custom roles**: `manifest.yaml` → `getAllRoles()` merges built-in + custom
 - **DB seed**: `npm run db:seed` — idempotent via `onConflictDoNothing()`
+
+### Key Patterns (Vòng 3)
+
+- **OAuth 2.1**: DCR + PKCE (S256) + token rotation + revocation (RFC 7009)
+- **MCP transport**: Streamable HTTP via `WebStandardStreamableHTTPServerTransport`
+- **Dual auth**: API key (`projectos_pat_*`) + OAuth token (`pos_at_*`) → `McpIdentity`
+- **REST API**: `/api/v1/*` — messages, tasks, measurements, decisions with Bearer auth
+- **Webhook delivery**: HMAC-SHA256 signing, 3 retries with exponential backoff
+- **Auto-disable**: 10 consecutive webhook failures → `active = false`
+- **Event emitter**: fire-and-forget via `emitSafe()` — never blocks API response
+- **globalThis singletons**: `getWebhookStore()`, `getMessageStore()`, `getOAuthStore()`
 
 ## Commands Cheatsheet
 
@@ -137,6 +156,15 @@ npm run dev              # 4. Start app in Postgres mode
 - `src/lib/project/provider.ts` — Store provider (InMemory ↔ Drizzle)
 - `src/lib/project/drizzle-store.ts` — Drizzle ProjectStore (15 methods)
 - `src/lib/mcp/dispatcher.ts` — MCP tool dispatcher
+- `src/lib/mcp/auth.ts` — MCP auth middleware (API key + OAuth → McpIdentity)
+- `src/app/mcp/route.ts` — MCP Streamable HTTP transport
+- `src/lib/oauth/types.ts` — OAuth 2.1 type system
+- `src/lib/oauth/store.ts` — InMemoryOAuthStore
+- `src/lib/api/helpers.ts` — REST API shared auth + response helpers
+- `src/lib/webhooks/types.ts` — Webhook event types + schemas
+- `src/lib/webhooks/store.ts` — InMemoryWebhookStore
+- `src/lib/webhooks/delivery.ts` — HMAC signing + HTTP delivery with retry
+- `src/lib/webhooks/emitter.ts` — Fire-and-forget event emitters
 - `src/middleware.ts` — Route protection
 - `scripts/seed-db.ts` — Postgres seed script
 
@@ -148,4 +176,4 @@ npm run dev              # 4. Start app in Postgres mode
 
 ---
 
-**Last updated:** End of Vòng 2 (10 sprints, Tuần 1–10)
+**Last updated:** End of Tuần 13 (Vòng 3, Webhooks + REST API)
