@@ -97,6 +97,14 @@ export async function AppHeader({ activeProjectSlug }: AppHeaderProps) {
             <span className="hidden sm:inline">💬 Conversation</span>
           </Link>
           <Link
+            href="/marketplace"
+            className="rounded px-2 py-1 hover:bg-muted"
+            title="Marketplace"
+          >
+            <span className="sm:hidden">🛒</span>
+            <span className="hidden sm:inline">🛒 Marketplace</span>
+          </Link>
+          <Link
             href="/portfolio"
             className="rounded px-2 py-1 hover:bg-muted"
             title="Portfolio"

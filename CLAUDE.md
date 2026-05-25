@@ -14,13 +14,13 @@ Claude Code.
 
 ## Status
 
-- **Phase:** Vòng 3 (Open Ecosystem) — Tuần 13 complete
+- **Phase:** Vòng 3 (Open Ecosystem) — Tuần 14 complete
 - **Started:** Day 1
 - **Repo:** `C:\Users\khoah\projectos`
 - **Source spec:** `./docs/spec-v2/` (canonical) — `./docs/spec/` (legacy)
 - **Branch:** `vong-1A`
-- **Tests:** 367 pass (28 files) | TypeScript clean | Production build ✓
-- **Routes:** 37 (ƒ dynamic + ○ static)
+- **Tests:** 416 pass (32 files) | TypeScript clean | Production build ✓
+- **Routes:** 41 (ƒ dynamic + ○ static)
 
 ### Vòng 1 sprint log
 
@@ -49,8 +49,9 @@ Claude Code.
 | Tuần 11 | OAuth 2.1 + DCR + PKCE + token endpoints | ✓ |
 | Tuần 12 | MCP HTTP transport + vendor recipes | ✓ |
 | Tuần 13 | Webhooks + REST API + HMAC delivery | ✓ |
+| Tuần 14 | Role Marketplace — browse, search, install snippets | ✓ |
 
-### Next: Tuần 14 — Marketplace (basic)
+### Next: Tuần 15 — Performance + stability
 
 ## Non-Negotiables
 
@@ -97,6 +98,8 @@ Deploy:    Docker Compose → Tauri wrap in Phase 4
 - **Auto-disable**: 10 consecutive webhook failures → `active = false`
 - **Event emitter**: fire-and-forget via `emitSafe()` — never blocks API response
 - **globalThis singletons**: `getWebhookStore()`, `getMessageStore()`, `getOAuthStore()`
+- **Role marketplace**: 12 seeded templates, category/tag/text search, install snippets
+- **YAML snippets**: `generateInstallSnippet()` → paste into `manifest.yaml` custom_roles
 
 ## Commands Cheatsheet
 
@@ -165,6 +168,10 @@ npm run dev              # 4. Start app in Postgres mode
 - `src/lib/webhooks/store.ts` — InMemoryWebhookStore
 - `src/lib/webhooks/delivery.ts` — HMAC signing + HTTP delivery with retry
 - `src/lib/webhooks/emitter.ts` — Fire-and-forget event emitters
+- `src/lib/marketplace/types.ts` — Role template types + Zod schemas
+- `src/lib/marketplace/store.ts` — InMemoryMarketplaceStore
+- `src/lib/marketplace/seed.ts` — 12 community role template seeds
+- `src/lib/marketplace/snippet.ts` — YAML install snippet generator
 - `src/middleware.ts` — Route protection
 - `scripts/seed-db.ts` — Postgres seed script
 
@@ -176,4 +183,4 @@ npm run dev              # 4. Start app in Postgres mode
 
 ---
 
-**Last updated:** End of Tuần 13 (Vòng 3, Webhooks + REST API)
+**Last updated:** End of Tuần 14 (Vòng 3, Marketplace)
