@@ -17,13 +17,25 @@ export type DecisionStatus =
   | 'superseded';
 export type ViolationSeverity = 'info' | 'warning' | 'critical';
 
-export interface ProjectSummary {
+export interface Workspace {
   id: string;
   slug: string;
   name: string;
   description?: string;
   iconEmoji?: string;
+}
+
+export type ProjectStatus = 'active' | 'paused' | 'archived';
+
+export interface ProjectSummary {
+  id: string;
+  workspaceId: string;
+  slug: string;
+  name: string;
+  description?: string;
+  iconEmoji?: string;
   colorHex?: string;
+  status: ProjectStatus;
   startDate?: Date;
   endDate?: Date;
   currentPhaseId?: string;

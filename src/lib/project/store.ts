@@ -7,6 +7,7 @@
 
 import type {
   ProjectSummary,
+  Workspace,
   Phase,
   Task,
   Decision,
@@ -19,6 +20,11 @@ import type {
 } from './types';
 
 export interface ProjectStore {
+  // Workspace + multi-project (Vòng 2)
+  listWorkspaces(): Promise<Workspace[]>;
+  getWorkspace(slug: string): Promise<Workspace | null>;
+  listProjects(workspaceId?: string): Promise<ProjectSummary[]>;
+  // Single project
   getProject(slug: string): Promise<ProjectSummary | null>;
   listPhases(projectId: string): Promise<Phase[]>;
   listTasks(projectId: string): Promise<Task[]>;
@@ -58,9 +64,14 @@ interface Seed {
 
 export class InMemoryProjectStore implements ProjectStore {
   private seeds = new Map<string, Seed>();
+  private workspaces = new Map<string, Workspace>();
 
   __seed(s: Seed): void {
     this.seeds.set(s.project.slug, s);
+  }
+
+  __seedWorkspace(w: Workspace): void {
+    this.workspaces.set(w.slug, w);
   }
 
   private findBySlug(slug: string): Seed | undefined {
@@ -72,6 +83,20 @@ export class InMemoryProjectStore implements ProjectStore {
       if (s.project.id === projectId) return s;
     }
     return undefined;
+  }
+
+  async listWorkspaces(): Promise<Workspace[]> {
+    return [...this.workspaces.values()];
+  }
+
+  async getWorkspace(slug: string): Promise<Workspace | null> {
+    return this.workspaces.get(slug) ?? null;
+  }
+
+  async listProjects(workspaceId?: string): Promise<ProjectSummary[]> {
+    const projects = [...this.seeds.values()].map((s) => s.project);
+    if (!workspaceId) return projects;
+    return projects.filter((p) => p.workspaceId === workspaceId);
   }
 
   async getProject(slug: string): Promise<ProjectSummary | null> {

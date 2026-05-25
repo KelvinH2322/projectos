@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { getProjectStore } from '@/lib/project/demo-seed';
 import { ProjectHeader } from '@/components/project/ProjectHeader';
+import { AppHeader } from '@/components/AppHeader';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -18,6 +19,7 @@ export default async function ProjectLayout({ children, params }: LayoutProps) {
 
   return (
     <div className="flex min-h-screen flex-col">
+      <AppHeader activeProjectSlug={slug} />
       <ProjectHeader project={project} currentPhase={currentPhase} />
       {children}
     </div>

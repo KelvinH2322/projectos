@@ -411,14 +411,25 @@ Make-in-Vietnam industrial PLC...
     },
   ];
 
+  const WORKSPACE_ID = 'ws-personal';
+  store.__seedWorkspace({
+    id: WORKSPACE_ID,
+    slug: 'personal',
+    name: 'Personal Ventures',
+    description: "Khoa's solo + AI builder portfolio",
+    iconEmoji: '🏠',
+  });
+
   store.__seed({
     project: {
       id: DEMO_PROJECT_ID,
+      workspaceId: WORKSPACE_ID,
       slug: DEMO_SLUG,
       name: 'ViPLC',
       description: 'Make-in-Vietnam Industrial PLC — replacing Mitsubishi FX / Siemens S7 / Omron CP',
       iconEmoji: '⚙️',
       colorHex: '#dc2626',
+      status: 'active',
       startDate: days(90),
       endDate: undefined,
       currentPhaseId: 'phase-2',
@@ -434,7 +445,148 @@ Make-in-Vietnam industrial PLC...
     activity,
   });
 
+  // ── Project 2: SmartFarm (smaller IoT) ─────────────────────────────
+  seedSmartFarm(store, WORKSPACE_ID);
+  // ── Project 3: EVCharger (archived) ────────────────────────────────
+  seedEVCharger(store, WORKSPACE_ID);
+
   return store;
+}
+
+function seedSmartFarm(store: InMemoryProjectStore, workspaceId: string): void {
+  const projId = 'pj-smartfarm-uuid';
+  const phases: Phase[] = [
+    {
+      id: 'sf-p1', projectId: projId, order: 1, name: 'Sensor MVP',
+      status: 'completed', startedAt: days(120), completedAt: days(90),
+    },
+    {
+      id: 'sf-p2', projectId: projId, order: 2, name: 'Cloud Backend',
+      status: 'active', startedAt: days(60), completedAt: null,
+      targetCompletion: days(-30),
+    },
+    {
+      id: 'sf-p3', projectId: projId, order: 3, name: 'Mobile App',
+      status: 'planned', startedAt: null, completedAt: null,
+    },
+  ];
+
+  const tasks: Task[] = [
+    {
+      id: 'sf-t1', projectId: projId, taskKey: 'SF-001',
+      title: 'pH sensor calibration', status: 'done',
+      assigneeName: 'Khoa', phaseId: 'sf-p1', tags: ['hardware'],
+      isDeliverable: true, createdAt: days(110),
+    },
+    {
+      id: 'sf-t2', projectId: projId, taskKey: 'SF-018',
+      title: 'Pond data ingestion pipeline', status: 'in_progress',
+      assigneeName: 'Khoa', phaseId: 'sf-p2', tags: ['backend'],
+      isDeliverable: true, createdAt: days(20),
+    },
+    {
+      id: 'sf-t3', projectId: projId, taskKey: 'SF-022',
+      title: 'Cold-storage battery drain investigation', status: 'in_progress',
+      assigneeName: 'Khoa', phaseId: 'sf-p2', tags: ['hardware', 'bug'],
+      isDeliverable: false, createdAt: days(7),
+    },
+  ];
+
+  const violations: ActiveViolation[] = [
+    {
+      id: 'sf-v1', ruleId: 'decision_latency', severity: 'critical',
+      message: 'SF-ADR-04 (Sensor supplier choice) pending 22 days',
+      firstDetectedAt: days(8),
+    },
+  ];
+
+  const kpiDefs: KpiDef[] = [
+    { name: 'spi', label: 'Schedule Performance', unit: 'ratio', target: '>=0.9', chartType: 'line' },
+    { name: 'cpi', label: 'Cost Performance', unit: 'ratio', target: '>=0.95', chartType: 'line' },
+    { name: 'active_sensors', label: 'Active Sensors', unit: 'count', target: '>=50', chartType: 'bar' },
+    { name: 'open_p0_bugs', label: 'Open P0 Bugs', unit: 'count', target: '=0', chartType: 'bar' },
+  ];
+
+  function series(values: number[]): KpiPoint[] {
+    return values.map((value, i) => ({
+      metricName: '', value, timestamp: days(values.length - 1 - i),
+    }));
+  }
+
+  const kpiSeries: Record<string, KpiPoint[]> = {
+    spi: series([0.85, 0.83, 0.82, 0.82, 0.82]).map((p) => ({ ...p, metricName: 'spi' })),
+    cpi: series([0.92, 0.91, 0.90, 0.90, 0.90]).map((p) => ({ ...p, metricName: 'cpi' })),
+    active_sensors: series([12, 18, 24, 30, 32]).map((p) => ({ ...p, metricName: 'active_sensors' })),
+    open_p0_bugs: series([0, 0, 1, 1, 1]).map((p) => ({ ...p, metricName: 'open_p0_bugs' })),
+  };
+
+  store.__seed({
+    project: {
+      id: projId,
+      workspaceId,
+      slug: 'smartfarm',
+      name: 'SmartFarm',
+      description: 'Agricultural IoT — shrimp pond monitoring',
+      iconEmoji: '🦐',
+      colorHex: '#10b981',
+      status: 'active',
+      startDate: days(120),
+      currentPhaseId: 'sf-p2',
+    },
+    phases,
+    tasks,
+    decisions: [],
+    violations,
+    kpiDefs,
+    kpiSeries,
+    docs: [],
+    docContents: {},
+    activity: [
+      {
+        id: 'sf-a1', type: 'rule_violation', actorName: 'System', actorEmoji: '⚙️',
+        message: 'Decision Latency: ADR-04 pending 22 days', createdAt: days(0.5),
+      },
+    ],
+  });
+}
+
+function seedEVCharger(store: InMemoryProjectStore, workspaceId: string): void {
+  const projId = 'pj-evcharger-uuid';
+  store.__seed({
+    project: {
+      id: projId,
+      workspaceId,
+      slug: 'evcharger',
+      name: 'EVCharger',
+      description: 'EV charging stations — sold IP to partner Jan 2026',
+      iconEmoji: '🔌',
+      colorHex: '#6b7280',
+      status: 'archived',
+      startDate: days(365),
+      endDate: days(30),
+      currentPhaseId: undefined,
+    },
+    phases: [
+      { id: 'ev-p1', projectId: projId, order: 1, name: 'R&D', status: 'completed', startedAt: days(365), completedAt: days(180) },
+      { id: 'ev-p2', projectId: projId, order: 2, name: 'Pilot', status: 'completed', startedAt: days(180), completedAt: days(60) },
+      { id: 'ev-p3', projectId: projId, order: 3, name: 'IP Transfer', status: 'completed', startedAt: days(60), completedAt: days(30) },
+    ],
+    tasks: [],
+    decisions: [],
+    violations: [],
+    kpiDefs: [
+      { name: 'spi', label: 'SPI', unit: 'ratio', target: '>=0.9', chartType: 'line' },
+    ],
+    kpiSeries: { spi: [{ metricName: 'spi', value: 1.0, timestamp: days(30) }] },
+    docs: [],
+    docContents: {},
+    activity: [
+      {
+        id: 'ev-a1', type: 'phase_completed', actorName: 'Khoa', actorEmoji: '👤',
+        message: 'IP transferred to partner — project archived', createdAt: days(30),
+      },
+    ],
+  });
 }
 
 export function getProjectStore(): InMemoryProjectStore {
