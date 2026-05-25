@@ -87,23 +87,27 @@ export async function AppHeader({ activeProjectSlug }: AppHeaderProps) {
           </ul>
         </details>
 
-        <nav className="ml-auto flex items-center gap-3 text-sm">
+        <nav className="ml-auto flex items-center gap-1 text-sm sm:gap-3">
           <Link
             href="/conversation"
             className="rounded px-2 py-1 hover:bg-muted"
+            title="Conversation"
           >
-            💬 Conversation
+            <span className="sm:hidden">💬</span>
+            <span className="hidden sm:inline">💬 Conversation</span>
           </Link>
           <Link
             href="/portfolio"
             className="rounded px-2 py-1 hover:bg-muted"
+            title="Portfolio"
           >
-            🏠 Portfolio
+            <span className="sm:hidden">🏠</span>
+            <span className="hidden sm:inline">🏠 Portfolio</span>
           </Link>
           {user && (
-            <div className="flex items-center gap-2 rounded-full border px-3 py-1">
+            <div className="flex items-center gap-2 rounded-full border px-2 py-1 sm:px-3">
               <span className="text-sm">👤</span>
-              <span className="text-sm font-medium">{user.name}</span>
+              <span className="hidden text-sm font-medium sm:inline">{user.name}</span>
             </div>
           )}
         </nav>
