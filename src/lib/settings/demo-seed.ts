@@ -4,7 +4,7 @@
 
 import { InMemorySettingsStore } from './store';
 import { keyPrefix } from '@/lib/auth/apikey';
-import type { MemberRow, AgentRow, CustomRoleRow, AuditEntryView } from './types';
+import type { MemberRow, AgentRow, CustomRoleRow, WorkspaceMemberRow, AuditEntryView } from './types';
 
 declare global {
   // eslint-disable-next-line no-var
@@ -160,6 +160,27 @@ function makeStore(): InMemorySettingsStore {
     customRoles,
     audit,
   });
+
+  // ── Workspace members ─────────────────────────────────────────
+  const wsMembers: WorkspaceMemberRow[] = [
+    {
+      id: 'wsm-1',
+      userId: 'dev-user-00000000-0000-4000-a000-000000000001',
+      email: 'khoah@example.com',
+      displayName: 'Khoa',
+      role: 'owner',
+      joinedAt: days(90),
+    },
+    {
+      id: 'wsm-2',
+      userId: 'user-00000000-0000-4000-a000-000000000002',
+      email: 'collaborator@example.com',
+      displayName: 'Collaborator',
+      role: 'member',
+      joinedAt: days(7),
+    },
+  ];
+  store.__seedWorkspaceMembers('ws-personal', wsMembers);
 
   return store;
 }

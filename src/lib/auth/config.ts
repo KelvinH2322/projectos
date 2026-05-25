@@ -11,7 +11,7 @@ import { DrizzleAdapter } from '@auth/drizzle-adapter';
 import bcrypt from 'bcryptjs';
 import { z } from 'zod';
 import { eq } from 'drizzle-orm';
-import { db } from '@/lib/db';
+import { hasDb, getDb } from '@/lib/db';
 import { users } from '@/lib/db/schema';
 
 const credentialsSchema = z.object({
@@ -19,9 +19,14 @@ const credentialsSchema = z.object({
   password: z.string().min(8),
 });
 
+// DrizzleAdapter must receive a real DB instance, not the lazy Proxy.
+// When DATABASE_URL is not set (dev/InMemory mode), skip the adapter —
+// JWT sessions work fine without it.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const adapter = hasDb() ? (DrizzleAdapter(getDb()) as any) : undefined;
+
 export const { handlers, signIn, signOut, auth } = NextAuth({
-  // Adapter cast: drizzle-adapter typings lag NextAuth v5 occasionally
-  adapter: DrizzleAdapter(db) as any,
+  adapter,
   session: {
     strategy: 'jwt',
     maxAge: 30 * 24 * 60 * 60, // 30 days
@@ -37,7 +42,10 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         const parsed = credentialsSchema.safeParse(credentials);
         if (!parsed.success) return null;
 
-        const user = await db.query.users.findFirst({
+        if (!hasDb()) return null; // No DB → cannot authenticate via credentials
+
+        const database = getDb();
+        const user = await database.query.users.findFirst({
           where: eq(users.email, parsed.data.email),
         });
         if (!user || !user.passwordHash) return null;

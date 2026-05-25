@@ -41,6 +41,15 @@ export interface CustomRoleRow {
   constraints: string[];
 }
 
+export interface WorkspaceMemberRow {
+  id: string;
+  userId: string;
+  email: string;
+  displayName: string;
+  role: 'owner' | 'admin' | 'member';
+  joinedAt: Date;
+}
+
 export interface AuditEntryView {
   id: string;
   timestamp: Date;

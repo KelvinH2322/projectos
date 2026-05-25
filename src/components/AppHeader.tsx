@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { getProjectStore } from '@/lib/project/demo-seed';
+import { getCurrentUser } from '@/lib/auth/session';
 import { cn } from '@/lib/utils';
 
 interface AppHeaderProps {
@@ -8,8 +9,11 @@ interface AppHeaderProps {
 
 export async function AppHeader({ activeProjectSlug }: AppHeaderProps) {
   const store = getProjectStore();
-  const projects = await store.listProjects();
-  const workspaces = await store.listWorkspaces();
+  const [projects, workspaces, user] = await Promise.all([
+    store.listProjects(),
+    store.listWorkspaces(),
+    getCurrentUser(),
+  ]);
   const ws = workspaces[0];
 
   return (
@@ -96,6 +100,12 @@ export async function AppHeader({ activeProjectSlug }: AppHeaderProps) {
           >
             🏠 Portfolio
           </Link>
+          {user && (
+            <div className="flex items-center gap-2 rounded-full border px-3 py-1">
+              <span className="text-sm">👤</span>
+              <span className="text-sm font-medium">{user.name}</span>
+            </div>
+          )}
         </nav>
       </div>
     </header>

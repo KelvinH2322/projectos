@@ -9,6 +9,7 @@ import type {
   AgentRow,
   RuleConfig,
   CustomRoleRow,
+  WorkspaceMemberRow,
   AuditEntryView,
 } from './types';
 
@@ -21,6 +22,15 @@ export interface CreateAgentInput {
 }
 
 export interface SettingsStore {
+  // Workspace-scoped state
+  listWorkspaceMembers(workspaceId: string): Promise<WorkspaceMemberRow[]>;
+  inviteWorkspaceMember(
+    workspaceId: string,
+    email: string,
+    role: WorkspaceMemberRow['role']
+  ): Promise<WorkspaceMemberRow>;
+  removeWorkspaceMember(workspaceId: string, memberId: string): Promise<void>;
+
   // Project-scoped state
   getManifestText(projectId: string): Promise<string>;
   setManifestText(projectId: string, text: string): Promise<void>;
@@ -71,6 +81,49 @@ interface PerProjectState {
 
 export class InMemorySettingsStore implements SettingsStore {
   private byProject = new Map<string, PerProjectState>();
+  private workspaceMembers = new Map<string, WorkspaceMemberRow[]>();
+
+  // ── Workspace members ──────────────────────────────────────────
+
+  __seedWorkspaceMembers(workspaceId: string, members: WorkspaceMemberRow[]): void {
+    this.workspaceMembers.set(workspaceId, [...members]);
+  }
+
+  async listWorkspaceMembers(workspaceId: string): Promise<WorkspaceMemberRow[]> {
+    return [...(this.workspaceMembers.get(workspaceId) ?? [])];
+  }
+
+  async inviteWorkspaceMember(
+    workspaceId: string,
+    email: string,
+    role: WorkspaceMemberRow['role']
+  ): Promise<WorkspaceMemberRow> {
+    const members = this.workspaceMembers.get(workspaceId) ?? [];
+    if (members.some((m) => m.email === email)) {
+      throw new Error(`Member "${email}" already exists in this workspace`);
+    }
+    const member: WorkspaceMemberRow = {
+      id: cryptoRandomId(),
+      userId: cryptoRandomId(),
+      email,
+      displayName: email.split('@')[0],
+      role,
+      joinedAt: new Date(),
+    };
+    members.push(member);
+    this.workspaceMembers.set(workspaceId, members);
+    return member;
+  }
+
+  async removeWorkspaceMember(workspaceId: string, memberId: string): Promise<void> {
+    const members = this.workspaceMembers.get(workspaceId) ?? [];
+    this.workspaceMembers.set(
+      workspaceId,
+      members.filter((m) => m.id !== memberId)
+    );
+  }
+
+  // ── Project-scoped ─────────────────────────────────────────────
 
   private ensure(projectId: string): PerProjectState {
     let s = this.byProject.get(projectId);
