@@ -5,20 +5,20 @@
  */
 
 export const metadata = {
-  title: 'API Reference — ProjectOS',
+  title: 'API Reference',
   description: 'REST API v1 endpoints, authentication, webhooks, and error codes.',
 };
 
 export default function ApiReferencePage() {
   return (
-    <main className="mx-auto max-w-4xl px-6 py-12">
+    <main id="main-content" className="mx-auto max-w-4xl px-6 py-12">
       <h1 className="text-4xl font-bold tracking-tight">API Reference</h1>
       <p className="mt-3 text-muted-foreground">
         ProjectOS REST API v1 — all endpoints use JSON and require Bearer authentication.
       </p>
 
       {/* TOC */}
-      <nav className="mt-8 rounded-lg border bg-muted/30 p-4">
+      <nav className="mt-8 rounded-lg border bg-muted/30 p-4" aria-label="Table of contents">
         <h2 className="font-semibold text-sm uppercase tracking-wide text-muted-foreground">Contents</h2>
         <ul className="mt-2 space-y-1 text-sm">
           <li><a href="#auth" className="text-primary hover:underline">Authentication</a></li>

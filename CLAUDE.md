@@ -14,12 +14,12 @@ Claude Code.
 
 ## Status
 
-- **Phase:** Vòng 4 (Polish & Launch) — Sprint 18 done
+- **Phase:** Vòng 4 (Polish & Launch) — Sprint 19 done
 - **Started:** Day 1
 - **Repo:** `C:\Users\khoah\projectos`
 - **Source spec:** `./docs/spec-v2/` (canonical) — `./docs/spec/` (legacy)
 - **Branch:** `vong-1A`
-- **Tests:** 548 pass (40 files) | TypeScript clean | Production build ✓
+- **Tests:** 603 pass (43 files) | TypeScript clean | Production build ✓
 - **Routes:** 48 (ƒ dynamic + ○ static)
 
 ### Vòng 1 sprint log
@@ -59,7 +59,7 @@ Claude Code.
 | Tuần 16 | Security hardening — CSP, CSRF, sanitizer, redaction | ✓ |
 | Tuần 17 | Production deployment — Docker, Caddy, backup, monitoring | ✓ |
 | Tuần 18 | Marketing site + docs | ✓ |
-| Tuần 19 | Buffer + final polish | |
+| Tuần 19 | Buffer + final polish — SEO, a11y, loading states, README, tests | ✓ |
 | Tuần 20 | Launch | |
 
 ## Non-Negotiables
@@ -118,6 +118,11 @@ Deploy:    Docker Compose → Tauri wrap in Phase 4
 - **Guides**: `src/app/docs/guides/page.tsx` — quick start, Claude Desktop, self-hosting, manifest, OAuth
 - **Demo page**: `src/app/demo/page.tsx` — read-only ViPLC project with dashboard, tasks, decisions, KPIs
 - **Public routes**: `/demo`, `/docs`, `/docs/api`, `/docs/guides` — no auth required
+- **SEO metadata**: Root layout has OG/Twitter/robots; pages use title template `%s — ProjectOS`
+- **Skip-to-content**: `<a href="#main-content">` in root layout for keyboard accessibility
+- **Landmarks**: All public pages have `id="main-content"`, nav has `aria-label`
+- **Error boundaries**: `/demo/error.tsx` graceful fallback, `/demo/loading.tsx` skeleton
+- **README.md**: Full project overview, quick start, architecture, security summary
 
 ### Key Patterns (Vòng 3)
 
@@ -244,4 +249,4 @@ npm run dev              # 4. Start app in Postgres mode
 
 ---
 
-**Last updated:** Vòng 4, Tuần 18 (18 sprints, Tuần 1–18)
+**Last updated:** Vòng 4, Tuần 19 (19 sprints, Tuần 1–19)

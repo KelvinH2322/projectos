@@ -7,13 +7,13 @@
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Documentation — ProjectOS',
+  title: 'Documentation',
   description: 'API reference, integration guides, and getting started with ProjectOS.',
 };
 
 export default function DocsPage() {
   return (
-    <main className="mx-auto max-w-4xl px-6 py-12">
+    <main id="main-content" className="mx-auto max-w-4xl px-6 py-12">
       <h1 className="text-4xl font-bold tracking-tight">Documentation</h1>
       <p className="mt-3 text-lg text-muted-foreground">
         Everything you need to integrate with ProjectOS.

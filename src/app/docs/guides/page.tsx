@@ -7,13 +7,13 @@
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Guides — ProjectOS',
+  title: 'Guides',
   description: 'Quick start, Claude Desktop setup, self-hosting, and manifest.yaml reference.',
 };
 
 export default function GuidesPage() {
   return (
-    <main className="mx-auto max-w-4xl px-6 py-12">
+    <main id="main-content" className="mx-auto max-w-4xl px-6 py-12">
       <h1 className="text-4xl font-bold tracking-tight">Guides</h1>
       <p className="mt-3 text-muted-foreground">
         Step-by-step instructions for common workflows.

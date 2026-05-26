@@ -9,7 +9,7 @@ import Link from 'next/link';
 import { getProjectStore } from '@/lib/project/demo-seed';
 
 export const metadata = {
-  title: 'Live Demo — ProjectOS',
+  title: 'Live Demo',
   description: 'Explore a read-only demo project with dashboard, tasks, decisions, and KPIs.',
 };
 
@@ -35,9 +35,9 @@ export default async function DemoPage() {
   const pendingDecisions = decisions.filter((d) => d.status === 'proposed');
 
   return (
-    <main className="min-h-screen bg-background">
+    <main id="main-content" className="min-h-screen bg-background">
       {/* Nav */}
-      <nav className="border-b">
+      <nav className="border-b" aria-label="Demo navigation">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <Link href="/" className="text-xl font-bold tracking-tight">ProjectOS</Link>
           <div className="flex items-center gap-4 text-sm">

@@ -34,9 +34,9 @@ export default async function HomePage() {
 
 function LandingPage() {
   return (
-    <main className="min-h-screen bg-background">
+    <main id="main-content" className="min-h-screen bg-background">
       {/* ── Nav ────────────────────────────────────── */}
-      <nav className="border-b">
+      <nav className="border-b" aria-label="Main navigation">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <span className="text-xl font-bold tracking-tight">ProjectOS</span>
           <div className="flex items-center gap-4 text-sm">
@@ -206,7 +206,7 @@ function LandingPage() {
       </section>
 
       {/* ── Footer ─────────────────────────────────── */}
-      <footer className="border-t py-12">
+      <footer className="border-t py-12" aria-label="Site footer">
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid gap-8 sm:grid-cols-4">
             <div>
@@ -299,7 +299,7 @@ function FooterCol({ title, links }: { title: string; links: { label: string; hr
 
 function OnboardingPage({ userName }: { userName: string }) {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-background p-6">
+    <main id="main-content" className="flex min-h-screen flex-col items-center justify-center bg-background p-6">
       <div className="mx-auto max-w-lg text-center">
         <h1 className="text-3xl font-bold">Welcome, {userName}!</h1>
         <p className="mt-3 text-muted-foreground">

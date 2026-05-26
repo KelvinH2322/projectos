@@ -4,9 +4,15 @@
  * Server-rendered catalog with category filtering and search.
  */
 
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { AppHeader } from '@/components/AppHeader';
 import { getMarketplaceStore } from '@/lib/marketplace/provider';
+
+export const metadata: Metadata = {
+  title: 'Role Marketplace',
+  description: 'Browse community-contributed AI agent role templates for ProjectOS.',
+};
 import { ROLE_CATEGORIES, type RoleCategory } from '@/lib/marketplace/types';
 
 interface Props {

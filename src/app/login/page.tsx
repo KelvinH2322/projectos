@@ -99,7 +99,7 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <main className="flex min-h-screen items-center justify-center p-4">
+    <main id="main-content" className="flex min-h-screen items-center justify-center p-4">
       <Suspense fallback={<div>Loading...</div>}>
         <LoginForm />
       </Suspense>
