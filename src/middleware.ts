@@ -19,8 +19,8 @@ export default auth((req) => {
   // ── Public paths ──────────────────────────────────────────────
   const publicPaths = [
     '/login', '/register', '/auth', '/api/auth',
-    '/api/health', '/api/v1/marketplace', '/.well-known',
-    '/marketplace',
+    '/api/health', '/api/metrics', '/api/v1/marketplace',
+    '/.well-known', '/marketplace', '/docs', '/demo',
   ];
   const isPublic = publicPaths.some((p) => pathname.startsWith(p)) || pathname === '/';
 

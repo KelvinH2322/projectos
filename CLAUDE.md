@@ -14,13 +14,13 @@ Claude Code.
 
 ## Status
 
-- **Phase:** Vòng 4 (Polish & Launch) — Sprint 17 done
+- **Phase:** Vòng 4 (Polish & Launch) — Sprint 18 done
 - **Started:** Day 1
 - **Repo:** `C:\Users\khoah\projectos`
 - **Source spec:** `./docs/spec-v2/` (canonical) — `./docs/spec/` (legacy)
 - **Branch:** `vong-1A`
 - **Tests:** 548 pass (40 files) | TypeScript clean | Production build ✓
-- **Routes:** 44 (ƒ dynamic + ○ static)
+- **Routes:** 48 (ƒ dynamic + ○ static)
 
 ### Vòng 1 sprint log
 
@@ -58,7 +58,7 @@ Claude Code.
 |---|---|---|
 | Tuần 16 | Security hardening — CSP, CSRF, sanitizer, redaction | ✓ |
 | Tuần 17 | Production deployment — Docker, Caddy, backup, monitoring | ✓ |
-| Tuần 18 | Marketing site + docs | |
+| Tuần 18 | Marketing site + docs | ✓ |
 | Tuần 19 | Buffer + final polish | |
 | Tuần 20 | Launch | |
 
@@ -112,6 +112,12 @@ Deploy:    Docker Compose → Tauri wrap in Phase 4
 - **Backup**: `scripts/backup/backup-db.sh` — pg_dump + compression + GPG encryption + rotation
 - **Prometheus metrics**: `/api/metrics` — counters, histograms, gauges, memory, uptime
 - **Alerting**: `deploy/monitoring/alerts.yml` — error rate, latency, memory, service health
+- **Marketing landing**: `src/app/page.tsx` — hero, features, how-it-works, CTA, footer
+- **Docs hub**: `src/app/docs/page.tsx` — 4 doc cards + quick reference sections
+- **API reference**: `src/app/docs/api/page.tsx` — endpoints, auth, webhooks, error codes
+- **Guides**: `src/app/docs/guides/page.tsx` — quick start, Claude Desktop, self-hosting, manifest, OAuth
+- **Demo page**: `src/app/demo/page.tsx` — read-only ViPLC project with dashboard, tasks, decisions, KPIs
+- **Public routes**: `/demo`, `/docs`, `/docs/api`, `/docs/guides` — no auth required
 
 ### Key Patterns (Vòng 3)
 
@@ -224,6 +230,11 @@ npm run dev              # 4. Start app in Postgres mode
 - `scripts/backup/backup-db.sh` — Daily pg_dump with rotation + optional encryption
 - `scripts/backup/restore-db.sh` — Disaster recovery restore
 - `scripts/seed-db.ts` — Postgres seed script
+- `src/app/page.tsx` — Marketing landing page (hero, features, CTA)
+- `src/app/docs/page.tsx` — Documentation hub
+- `src/app/docs/api/page.tsx` — API reference (endpoints, auth, webhooks, errors)
+- `src/app/docs/guides/page.tsx` — Guides (quick start, Claude Desktop, self-hosting, manifest, OAuth)
+- `src/app/demo/page.tsx` — Public demo (read-only ViPLC project view)
 
 ## System-modified Files (DO NOT REVERT)
 
@@ -233,4 +244,4 @@ npm run dev              # 4. Start app in Postgres mode
 
 ---
 
-**Last updated:** Vòng 4, Tuần 17 (17 sprints, Tuần 1–17)
+**Last updated:** Vòng 4, Tuần 18 (18 sprints, Tuần 1–18)
