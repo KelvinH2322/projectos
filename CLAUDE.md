@@ -14,13 +14,13 @@ Claude Code.
 
 ## Status
 
-- **Phase:** Vòng 4 (Polish & Launch) — Sprint 16 done
+- **Phase:** Vòng 4 (Polish & Launch) — Sprint 17 done
 - **Started:** Day 1
 - **Repo:** `C:\Users\khoah\projectos`
 - **Source spec:** `./docs/spec-v2/` (canonical) — `./docs/spec/` (legacy)
 - **Branch:** `vong-1A`
-- **Tests:** 537 pass (39 files) | TypeScript clean | Production build ✓
-- **Routes:** 43 (ƒ dynamic + ○ static)
+- **Tests:** 548 pass (40 files) | TypeScript clean | Production build ✓
+- **Routes:** 44 (ƒ dynamic + ○ static)
 
 ### Vòng 1 sprint log
 
@@ -57,7 +57,7 @@ Claude Code.
 | Sprint | Theme | Status |
 |---|---|---|
 | Tuần 16 | Security hardening — CSP, CSRF, sanitizer, redaction | ✓ |
-| Tuần 17 | Production deployment | |
+| Tuần 17 | Production deployment — Docker, Caddy, backup, monitoring | ✓ |
 | Tuần 18 | Marketing site + docs | |
 | Tuần 19 | Buffer + final polish | |
 | Tuần 20 | Launch | |
@@ -107,6 +107,11 @@ Deploy:    Docker Compose → Tauri wrap in Phase 4
 - **Data redaction**: `redactObject()` deep-scrubs tokens/passwords before logging
 - **Edge-compatible crypto**: CSRF uses Web Crypto API (`globalThis.crypto`), no Node.js `crypto`
 - **Dependabot**: `.github/dependabot.yml` — weekly npm + Docker + GitHub Actions scanning
+- **Docker production**: Multi-stage Dockerfile → standalone Next.js, non-root user, health check
+- **Caddy reverse proxy**: Auto-HTTPS (Let's Encrypt), HTTP/3, gzip/zstd, access logging
+- **Backup**: `scripts/backup/backup-db.sh` — pg_dump + compression + GPG encryption + rotation
+- **Prometheus metrics**: `/api/metrics` — counters, histograms, gauges, memory, uptime
+- **Alerting**: `deploy/monitoring/alerts.yml` — error rate, latency, memory, service health
 
 ### Key Patterns (Vòng 3)
 
@@ -143,6 +148,12 @@ npm run db:seed               # Seed demo data (idempotent)
 # Development
 npm run dev                   # Start Next.js dev server
 npm run build                 # Production build
+
+# Production
+docker compose -f docker-compose.prod.yml up -d       # Full stack
+docker compose -f docker-compose.prod.yml logs -f app  # Watch app logs
+./scripts/backup/backup-db.sh                          # Manual backup
+./scripts/backup/restore-db.sh <file>                  # Restore from backup
 ```
 
 ### Postgres Quick Start
@@ -204,7 +215,14 @@ npm run dev              # 4. Start app in Postgres mode
 - `src/lib/security/csrf.ts` — Origin validation + CSRF token (Edge-compatible)
 - `src/lib/security/redact.ts` — Token/secret/password redaction for logs
 - `src/lib/security/index.ts` — Barrel export
+- `src/lib/monitoring/metrics.ts` — Prometheus metrics collector (counters, histograms, gauges)
+- `src/app/api/metrics/route.ts` — Prometheus exposition endpoint
 - `src/middleware.ts` — Route protection + CSRF + security headers
+- `Dockerfile` — Multi-stage production build (standalone)
+- `docker-compose.prod.yml` — Production stack (Caddy + App + Postgres + Redis)
+- `Caddyfile` — Reverse proxy + auto-HTTPS
+- `scripts/backup/backup-db.sh` — Daily pg_dump with rotation + optional encryption
+- `scripts/backup/restore-db.sh` — Disaster recovery restore
 - `scripts/seed-db.ts` — Postgres seed script
 
 ## System-modified Files (DO NOT REVERT)
@@ -215,4 +233,4 @@ npm run dev              # 4. Start app in Postgres mode
 
 ---
 
-**Last updated:** Vòng 4, Tuần 16 (16 sprints, Tuần 1–16)
+**Last updated:** Vòng 4, Tuần 17 (17 sprints, Tuần 1–17)

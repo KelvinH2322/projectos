@@ -21,6 +21,9 @@ const nextConfig: NextConfig = {
 
   // ── Restrict powered-by header leaking framework info ──
   poweredByHeader: false,
+
+  // ── Standalone output for Docker (minimal server.js) ──
+  output: 'standalone',
 };
 
 export default nextConfig;

@@ -1,0 +1,44 @@
+# ──────────────────────────────────────────────────────────────────
+# ProjectOS — Prometheus configuration
+#
+# Scrapes:
+#   - ProjectOS app metrics (/api/metrics)
+#   - Caddy metrics (built-in)
+#   - Node exporter (host metrics, optional)
+#
+# Usage with docker-compose.monitoring.yml
+# ──────────────────────────────────────────────────────────────────
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+# ── Alerting rules ───────────────────────────────────────────────
+rule_files:
+  - "alerts.yml"
+
+# ── Scrape targets ───────────────────────────────────────────────
+scrape_configs:
+  # ProjectOS application metrics
+  - job_name: "projectos"
+    metrics_path: "/api/metrics"
+    scheme: "http"
+    authorization:
+      credentials_file: /etc/prometheus/metrics_secret
+    static_configs:
+      - targets: ["app:3000"]
+        labels:
+          service: "projectos"
+          environment: "production"
+    scrape_interval: 30s
+
+  # Caddy server metrics (built-in)
+  - job_name: "caddy"
+    static_configs:
+      - targets: ["caddy:2019"]
+    scrape_interval: 30s
+
+  # Prometheus self-monitoring
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]

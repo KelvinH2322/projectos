@@ -1,0 +1,39 @@
+# Dependencies
+node_modules
+.pnp
+.pnp.js
+
+# Build output
+.next
+out
+dist
+
+# Testing
+coverage
+tests
+
+# Dev tools
+.vscode
+.idea
+.git
+.gitignore
+
+# Environment files (secrets!)
+.env
+.env.local
+.env.*.local
+.env.production
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Documentation (not needed in image)
+docs
+*.md
+!README.md
+
+# Docker files
+Dockerfile
+docker-compose*.yml
+Caddyfile
