@@ -6,6 +6,7 @@
 
 import { NextResponse } from 'next/server';
 import { authenticateMcpRequest, type McpIdentity } from '@/lib/mcp/auth';
+import { getRateLimiter } from '@/lib/perf/rate-limiter';
 
 // ── Standard error codes (matches MCP error codes) ───────────────
 
@@ -14,6 +15,7 @@ export const API_ERRORS = {
   FORBIDDEN: { code: -32001, status: 403, message: 'Permission denied' },
   VALIDATION: { code: -32003, status: 400, message: 'Validation error' },
   NOT_FOUND: { code: -32004, status: 404, message: 'Resource not found' },
+  RATE_LIMITED: { code: -32005, status: 429, message: 'Rate limit exceeded' },
   INTERNAL: { code: -32000, status: 500, message: 'Internal server error' },
 } as const;
 
@@ -57,15 +59,39 @@ export function jsonValidationError(issues: unknown) {
 // ── Auth helper ──────────────────────────────────────────────────
 
 /**
- * Authenticate a REST API request. Returns identity or error response.
+ * Authenticate a REST API request with optional rate limiting.
+ * Returns identity or error response.
  */
 export async function authenticateRequest(
-  request: Request
+  request: Request,
+  rateLimitTier: string = 'api'
 ): Promise<{ identity: McpIdentity } | { error: NextResponse }> {
   const identity = await authenticateMcpRequest(request);
   if (!identity) {
     return { error: jsonError(API_ERRORS.UNAUTHORIZED) };
   }
+
+  // Rate limit check
+  const limiter = getRateLimiter(rateLimitTier);
+  const result = limiter.check(identity.id);
+  if (!result.allowed) {
+    const response = NextResponse.json(
+      {
+        ok: false,
+        error: {
+          code: API_ERRORS.RATE_LIMITED.code,
+          message: API_ERRORS.RATE_LIMITED.message,
+        },
+      },
+      { status: 429 }
+    );
+    response.headers.set('Retry-After', String(result.retryAfter));
+    response.headers.set('X-RateLimit-Limit', String(result.limit));
+    response.headers.set('X-RateLimit-Remaining', '0');
+    response.headers.set('X-RateLimit-Reset', String(result.resetAt));
+    return { error: response };
+  }
+
   return { identity };
 }
 

@@ -14,12 +14,12 @@ Claude Code.
 
 ## Status
 
-- **Phase:** Vòng 3 (Open Ecosystem) — Tuần 14 complete
+- **Phase:** Vòng 3 (Open Ecosystem) — **COMPLETE** ✅
 - **Started:** Day 1
 - **Repo:** `C:\Users\khoah\projectos`
 - **Source spec:** `./docs/spec-v2/` (canonical) — `./docs/spec/` (legacy)
 - **Branch:** `vong-1A`
-- **Tests:** 416 pass (32 files) | TypeScript clean | Production build ✓
+- **Tests:** 452 pass (35 files) | TypeScript clean | Production build ✓
 - **Routes:** 41 (ƒ dynamic + ○ static)
 
 ### Vòng 1 sprint log
@@ -50,8 +50,9 @@ Claude Code.
 | Tuần 12 | MCP HTTP transport + vendor recipes | ✓ |
 | Tuần 13 | Webhooks + REST API + HMAC delivery | ✓ |
 | Tuần 14 | Role Marketplace — browse, search, install snippets | ✓ |
+| Tuần 15 | Performance + stability — rate limiter, cache, diagnostics | ✓ |
 
-### Next: Tuần 15 — Performance + stability
+### Next: Vòng 4 — Polish & Launch (Tuần 16-20)
 
 ## Non-Negotiables
 
@@ -100,6 +101,10 @@ Deploy:    Docker Compose → Tauri wrap in Phase 4
 - **globalThis singletons**: `getWebhookStore()`, `getMessageStore()`, `getOAuthStore()`
 - **Role marketplace**: 12 seeded templates, category/tag/text search, install snippets
 - **YAML snippets**: `generateInstallSnippet()` → paste into `manifest.yaml` custom_roles
+- **Rate limiter**: token bucket per identity, 3 tiers (default/api/webhook), `Retry-After` headers
+- **LRU cache**: generic TTL-based cache with eviction, hit/miss stats, `getCache()` singleton
+- **Request timing**: `RequestTimer` with marks, `X-Response-Time` header, slow request detection
+- **Health diagnostics**: `/api/health?verbose=true` → memory, caches, rate limiters, runtime info
 
 ## Commands Cheatsheet
 
@@ -172,6 +177,9 @@ npm run dev              # 4. Start app in Postgres mode
 - `src/lib/marketplace/store.ts` — InMemoryMarketplaceStore
 - `src/lib/marketplace/seed.ts` — 12 community role template seeds
 - `src/lib/marketplace/snippet.ts` — YAML install snippet generator
+- `src/lib/perf/rate-limiter.ts` — Token bucket rate limiter
+- `src/lib/perf/cache.ts` — LRU cache with TTL
+- `src/lib/perf/timing.ts` — Request timing + stats aggregator
 - `src/middleware.ts` — Route protection
 - `scripts/seed-db.ts` — Postgres seed script
 
@@ -183,4 +191,4 @@ npm run dev              # 4. Start app in Postgres mode
 
 ---
 
-**Last updated:** End of Tuần 14 (Vòng 3, Marketplace)
+**Last updated:** End of Vòng 3 (15 sprints, Tuần 1–15)
