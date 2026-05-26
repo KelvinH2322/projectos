@@ -8,7 +8,7 @@ workflow, code standards, and PR process.
 ```bash
 # Prerequisites: Node.js 22+, Docker, Git
 
-git clone https://github.com/your-org/projectos.git
+git clone https://github.com/KelvinH2322/projectos.git
 cd projectos
 npm install
 

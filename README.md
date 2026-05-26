@@ -35,7 +35,7 @@ ProjectOS replaces Slack + Notion + Linear + Tableau with one MCP-native platfor
 
 ```bash
 # 1. Clone and install
-git clone https://github.com/your-org/projectos.git
+git clone https://github.com/KelvinH2322/projectos.git
 cd projectos
 npm install
 
