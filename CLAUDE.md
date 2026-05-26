@@ -14,13 +14,13 @@ Claude Code.
 
 ## Status
 
-- **Phase:** Vòng 3 (Open Ecosystem) — **COMPLETE** ✅
+- **Phase:** Vòng 4 (Polish & Launch) — Sprint 16 done
 - **Started:** Day 1
 - **Repo:** `C:\Users\khoah\projectos`
 - **Source spec:** `./docs/spec-v2/` (canonical) — `./docs/spec/` (legacy)
 - **Branch:** `vong-1A`
-- **Tests:** 452 pass (35 files) | TypeScript clean | Production build ✓
-- **Routes:** 41 (ƒ dynamic + ○ static)
+- **Tests:** 537 pass (39 files) | TypeScript clean | Production build ✓
+- **Routes:** 43 (ƒ dynamic + ○ static)
 
 ### Vòng 1 sprint log
 
@@ -52,7 +52,15 @@ Claude Code.
 | Tuần 14 | Role Marketplace — browse, search, install snippets | ✓ |
 | Tuần 15 | Performance + stability — rate limiter, cache, diagnostics | ✓ |
 
-### Next: Vòng 4 — Polish & Launch (Tuần 16-20)
+### Vòng 4 sprint log
+
+| Sprint | Theme | Status |
+|---|---|---|
+| Tuần 16 | Security hardening — CSP, CSRF, sanitizer, redaction | ✓ |
+| Tuần 17 | Production deployment | |
+| Tuần 18 | Marketing site + docs | |
+| Tuần 19 | Buffer + final polish | |
+| Tuần 20 | Launch | |
 
 ## Non-Negotiables
 
@@ -88,6 +96,17 @@ Deploy:    Docker Compose → Tauri wrap in Phase 4
 - **Access guards**: `requireWorkspaceAccess()`, `requireProjectAccess()`
 - **Custom roles**: `manifest.yaml` → `getAllRoles()` merges built-in + custom
 - **DB seed**: `npm run db:seed` — idempotent via `onConflictDoNothing()`
+
+### Key Patterns (Vòng 4)
+
+- **Security headers**: `applySecurityHeaders()` in middleware — CSP, HSTS, Permissions-Policy, COOP/CORP
+- **CSP**: `buildCsp()` with dev mode relaxation (unsafe-eval for HMR) + nonce support
+- **CSRF**: Origin/Referer validation in middleware, double-submit cookie for forms
+- **Input sanitization**: `sanitizeText()` pipeline — strip control chars, HTML, enforce length
+- **Path safety**: `sanitizePath()` / `isSafePathSegment()` — reject traversal + null bytes
+- **Data redaction**: `redactObject()` deep-scrubs tokens/passwords before logging
+- **Edge-compatible crypto**: CSRF uses Web Crypto API (`globalThis.crypto`), no Node.js `crypto`
+- **Dependabot**: `.github/dependabot.yml` — weekly npm + Docker + GitHub Actions scanning
 
 ### Key Patterns (Vòng 3)
 
@@ -180,7 +199,12 @@ npm run dev              # 4. Start app in Postgres mode
 - `src/lib/perf/rate-limiter.ts` — Token bucket rate limiter
 - `src/lib/perf/cache.ts` — LRU cache with TTL
 - `src/lib/perf/timing.ts` — Request timing + stats aggregator
-- `src/middleware.ts` — Route protection
+- `src/lib/security/headers.ts` — CSP builder + security header applier
+- `src/lib/security/sanitize.ts` — XSS escape, path traversal, input sanitization
+- `src/lib/security/csrf.ts` — Origin validation + CSRF token (Edge-compatible)
+- `src/lib/security/redact.ts` — Token/secret/password redaction for logs
+- `src/lib/security/index.ts` — Barrel export
+- `src/middleware.ts` — Route protection + CSRF + security headers
 - `scripts/seed-db.ts` — Postgres seed script
 
 ## System-modified Files (DO NOT REVERT)
@@ -191,4 +215,4 @@ npm run dev              # 4. Start app in Postgres mode
 
 ---
 
-**Last updated:** End of Vòng 3 (15 sprints, Tuần 1–15)
+**Last updated:** Vòng 4, Tuần 16 (16 sprints, Tuần 1–16)
