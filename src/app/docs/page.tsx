@@ -44,6 +44,12 @@ export default function DocsPage() {
           description="Explore a read-only demo project with dashboard, tasks, decisions, and KPIs."
           icon="🎮"
         />
+        <DocCard
+          href="/docs/launch"
+          title="Launch Checklist"
+          description="Step-by-step checklist to deploy, configure, and go live with ProjectOS."
+          icon="🚀"
+        />
       </div>
 
       {/* Quick reference */}

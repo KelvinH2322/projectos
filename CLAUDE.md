@@ -14,13 +14,14 @@ Claude Code.
 
 ## Status
 
-- **Phase:** Vòng 4 (Polish & Launch) — Sprint 19 done
+- **Phase:** v1.0 PUBLIC BETA — All 20 sprints complete
 - **Started:** Day 1
 - **Repo:** `C:\Users\khoah\projectos`
 - **Source spec:** `./docs/spec-v2/` (canonical) — `./docs/spec/` (legacy)
 - **Branch:** `vong-1A`
 - **Tests:** 603 pass (43 files) | TypeScript clean | Production build ✓
-- **Routes:** 48 (ƒ dynamic + ○ static)
+- **Routes:** 49 (ƒ dynamic + ○ static)
+- **Version:** 1.0.0
 
 ### Vòng 1 sprint log
 
@@ -60,7 +61,7 @@ Claude Code.
 | Tuần 17 | Production deployment — Docker, Caddy, backup, monitoring | ✓ |
 | Tuần 18 | Marketing site + docs | ✓ |
 | Tuần 19 | Buffer + final polish — SEO, a11y, loading states, README, tests | ✓ |
-| Tuần 20 | Launch | |
+| Tuần 20 | Launch — CHANGELOG, CONTRIBUTING, CI hardened, v1.0.0 | ✓ |
 
 ## Non-Negotiables
 
@@ -123,6 +124,11 @@ Deploy:    Docker Compose → Tauri wrap in Phase 4
 - **Landmarks**: All public pages have `id="main-content"`, nav has `aria-label`
 - **Error boundaries**: `/demo/error.tsx` graceful fallback, `/demo/loading.tsx` skeleton
 - **README.md**: Full project overview, quick start, architecture, security summary
+- **CHANGELOG.md**: v1.0.0 release notes — all 20 sprints documented
+- **CONTRIBUTING.md**: Dev setup, code standards, PR process, test requirements
+- **Launch checklist**: `/docs/launch` — deploy, configure, connect, verify steps
+- **CI hardened**: Removed `continue-on-error` from test job, tests must pass
+- **v1.0.0**: Package version bumped, description/author/license/repository added
 
 ### Key Patterns (Vòng 3)
 
@@ -249,4 +255,4 @@ npm run dev              # 4. Start app in Postgres mode
 
 ---
 
-**Last updated:** Vòng 4, Tuần 19 (19 sprints, Tuần 1–19)
+**Last updated:** v1.0.0 — All 20 sprints complete (Tuần 1–20)
